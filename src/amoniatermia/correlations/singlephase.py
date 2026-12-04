@@ -93,39 +93,56 @@ def tube_dittus_boelter(Re, Pr, k, D, heating=True, **kw):
 # ---------------------------------------------------------------------------
 
 def martin_friction(Re, beta_c):
-    """Factor de friccion de Fanning de Martin para placa corrugada.
+    """Factor de friccion de FANNING de Martin para placa corrugada: f = zeta/4.
 
-        1/sqrt(f) = cos(b) / sqrt(0.18 tan b + 0.36 sin b + f0/cos b)
-                    + (1 - cos b) / sqrt(3.8 f1)
+    Martin (1996) y el VDI Heat Atlas formulan la correlacion con un factor de
+    tipo DARCY, zeta, definido por dp = zeta (L/D_h) rho w^2 / 2:
 
-        f0 = 16/Re                         (Re < 2000)
-           = (1.56 ln Re - 3.0)^-2         (Re >= 2000)
-        f1 = 149/Re + 0.9625               (Re < 2000)
-           = 9.75 / Re^0.289               (Re >= 2000)
+        1/sqrt(zeta) = cos(b) / sqrt(0.18 tan b + 0.36 sin b + zeta0/cos b)
+                       + (1 - cos b) / sqrt(3.8 zeta1)
+
+        zeta0 = 64/Re                           (Re < 2000)
+              = (1.8 log10 Re - 1.5)^-2         (Re >= 2000)
+        zeta1 = 597/Re + 3.85                   (Re < 2000)
+              = 39 / Re^0.289                   (Re >= 2000)
+
+    Esta funcion devuelve zeta/4, el de Fanning, porque `friction.dp_total` y el
+    anclaje calculan la perdida de carga con 4 f. El Nusselt de Martin usa zeta,
+    no f: `martin_vdi` lo reconstruye como 4 f.
+
+    CORRECCION DEL 03/12/2026 (error detectado por F. J. Gonzalez Gallero).
+    Hasta esa fecha la funcion dividia zeta0 y zeta1 entre 4 (16/Re,
+    149/Re + 0.9625, 9.75/Re^0.289) pero conservaba 0.18, 0.36 y 3.8, de modo que
+    no devolvia ni zeta ni zeta/4 (a beta = 71.6 grados y Re = 845, 4 f era el
+    doble de zeta), y `martin_vdi` usaba ese f en lugar de zeta. Con la forma
+    coherente el anclaje del 27-30H da beta = 80.05 grados y phi_c*phi_v = 1.140
+    (antes 71.6 y 1.537). DISCREPANCIA CON EL CAPITULO: la ec. (9-14) de la
+    tesis escribe una forma generica C Re^m Pr^(1/3) (mu/mu_w)^0.14, que no es
+    la de Martin; se reporta, no se resuelve aqui.
 
     CONVENIO DE ANGULO. `beta_c` se mide desde la DIRECCION DE FLUJO, de modo
     que beta_c = 0 corresponde a corrugacion alineada con el flujo. Con ese
-    convenio la expresion degenera correctamente en f = f0 (conducto liso)
+    convenio la expresion degenera correctamente en zeta = zeta0 (conducto liso)
     cuando beta_c -> 0, lo que sirve de comprobacion de que el convenio es el
-    correcto. Es el mismo que documenta `PlateGeometry.beta_c`.
-
-    La literatura emplea tambien el convenio complementario (medido desde la
-    perpendicular al flujo), en el que una placa «de 60 grados» es la misma que
-    aqui seria de 30. Debe verificarse contra la ficha de la placa antes de dar
-    por buena una geometria concreta.
+    correcto. Es el mismo que documenta `PlateGeometry.beta_c` y el de Martin.
     """
+    return martin_zeta(Re, beta_c) / 4.0
+
+
+def martin_zeta(Re, beta_c):
+    """Factor de friccion de tipo Darcy de Martin (1996), zeta. Ver `martin_friction`."""
     Re = max(Re, 1.0)
     if Re < 2000.0:
-        f0 = 16.0 / Re
-        f1 = 149.0 / Re + 0.9625
+        z0 = 64.0 / Re
+        z1 = 597.0 / Re + 3.85
     else:
-        f0 = (1.56 * math.log(Re) - 3.0) ** -2
-        f1 = 9.75 / Re ** 0.289
+        z0 = (1.8 * math.log10(Re) - 1.5) ** -2
+        z1 = 39.0 / Re ** 0.289
     cb, sb, tb = math.cos(beta_c), math.sin(beta_c), math.tan(beta_c)
     if cb < 1e-9:                      # beta -> 90 grados
-        return 3.8 * f1
-    inv = (cb / math.sqrt(0.18 * tb + 0.36 * sb + f0 / cb)
-           + (1.0 - cb) / math.sqrt(3.8 * f1))
+        return 3.8 * z1
+    inv = (cb / math.sqrt(0.18 * tb + 0.36 * sb + z0 / cb)
+           + (1.0 - cb) / math.sqrt(3.8 * z1))
     return 1.0 / inv ** 2
 
 
@@ -147,9 +164,12 @@ def martin_friction(Re, beta_c):
               "declara aqui porque depende del angulo de corrugacion de la "
               "placa, que es un dato PENDIENTE (antigua tabla 10.7)."))
 def martin_vdi(Re, Pr, k, D_h, beta_c=math.radians(60.0), mu_ratio=1.0, **kw):
-    """Correlacion de Martin, ecuacion 9-14.
+    """Correlacion de Martin (1996), con el factor de tipo Darcy zeta.
 
-        Nu = 0.122 Pr^(1/3) (mu/mu_w)^(1/6) [f Re^2 sin(2 beta)]^0.374
+        Nu = 0.122 Pr^(1/3) (mu/mu_w)^(1/6) [zeta Re^2 sin(2 beta)]^0.374
+
+    Hasta el 03/12/2026 se usaba aqui el f de Fanning en lugar de zeta (ver
+    `martin_friction`). La ec. (9-14) del capitulo no recoge esta forma.
 
     A diferencia de `chevron_generic`, cuyos C y m son provisionales, esta
     correlacion no tiene coeficientes libres: la dependencia con la geometria
@@ -157,7 +177,7 @@ def martin_vdi(Re, Pr, k, D_h, beta_c=math.radians(60.0), mu_ratio=1.0, **kw):
     lo que la analogia calor / perdida de carga aporta.
     """
     Re = max(Re, 1.0)
-    f = martin_friction(Re, beta_c)
+    zeta = martin_zeta(Re, beta_c)
     Nu = (0.122 * Pr ** (1.0 / 3.0) * mu_ratio ** (1.0 / 6.0)
-          * (f * Re ** 2 * math.sin(2.0 * beta_c)) ** 0.374)
+          * (zeta * Re ** 2 * math.sin(2.0 * beta_c)) ** 0.374)
     return Nu * k / D_h

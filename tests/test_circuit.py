@@ -675,18 +675,21 @@ class TestPuntoDeReferenciaM5:
         s = punto_M5
         assert s.converged, s.message
         assert s.max_residual < 1e-8                       # capítulo: 6.8e-11
-        assert abs(s.T_evap - 273.15 - 17.6) < 0.05
+        # Remedido el 03/12/2026 al corregir la fricción de Martin: T0 17.49 C,
+        # Tc 50.38 C (antes 52.13), descarga 103.59 C (antes 107.34), 57.42 kg/h,
+        # 455.4 kg/h de ACS, 19.56 kW, 4021 W y COP global 4.864 (antes 4.703).
+        assert abs(s.T_evap - 273.15 - 17.49) < 0.05
         # Remedido el 29/09/2026: presion uniforme (M8, D12) y recorte de frontera corregido: antes 52.09 C, 107.8 C, 3914 W y 4.98.
-        assert abs(s.T_cond - 273.15 - 52.13) < 0.05       # capítulo: 52.0
-        assert abs(s.T_dis - 273.15 - 107.34) < 0.1        # capítulo: 109.1
-        assert abs(s.m_dot * 3600 - 57.2) < 0.1
-        assert abs(s.unknowns["m_acs"] * 3600 - 453.3) < 2.0   # capítulo: 455
-        assert abs(s.Q_acs - 19.47e3) < 20.0               # capítulo: 19.54 kW
+        assert abs(s.T_cond - 273.15 - 50.38) < 0.05       # capítulo: 52.0
+        assert abs(s.T_dis - 273.15 - 103.59) < 0.1        # capítulo: 109.1
+        assert abs(s.m_dot * 3600 - 57.42) < 0.1
+        assert abs(s.unknowns["m_acs"] * 3600 - 455.4) < 2.0   # capítulo: 455
+        assert abs(s.Q_acs - 19.56e3) < 20.0               # capítulo: 19.54 kW
         assert s.Q_clima == 0.0
         e = I.energy(s, MODES["M-5"])
         # Remedido el 01/10/2026 con eta_motor = 0.90 (antes 0.97): 3900.4 W y 4.991.
-        assert abs(e.W_el - 4143.9) < 5.0                  # capítulo: 3993 W
-        assert abs(e.COP_global - 4.703) < 0.005           # capítulo: 4.89
+        assert abs(e.W_el - 4021.1) < 5.0                  # capítulo: 3993 W
+        assert abs(e.COP_global - 4.864) < 0.005           # capítulo: 4.89
 
     def test_converge_y_es_valido(self, punto_M5):
         s = punto_M5

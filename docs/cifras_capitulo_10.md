@@ -2,10 +2,12 @@
 
 Generado por `notebooks/05_cifras_capitulo_10.py`. **No editar a mano**: se vuelve a ejecutar cuando el modelo cambia.
 
-- Revisión del código: `37340a21b6a8362ab2d979b85ca7c0885825a3ca`
+- Revisión del código: `d0f7b5fe6987d18655fe5c2aea752ed3741bdd0a-dirty`
 - CoolProp 8.0.0
-- Generado: 2026-10-15 12:52
+- Generado: 2026-12-03 13:32
 - Secciones: compresor, malla, intercambiadores, bandas, dominio, incertidumbre
+
+> **Aviso**: árbol de trabajo con cambios sin confirmar; estas cifras no son reproducibles tal cual (§6.12).
 
 ## compresor
 
@@ -49,60 +51,60 @@ Criterio de N1: caudal ≤ 5 %, potencia al eje ≤ 8 %, descarga ≤ 5 K, como 
 
 | Modo | Q útil | W eléctrica | Indicador | Carga (peor) | Series no monótonas |
 |---|---|---|---|---|---|
-| M-1 | 0.128 % | 0.054 % | 0.075 % | 0.56 % | — |
-| M-2 | 0.084 % | 0.020 % | 0.104 % | 3.31 % | W_el, indicador, T_cond, T_dis |
-| M-3 | 0.027 % | 0.030 % | 0.002 % | 3.44 % | Q_util, indicador, T_evap |
-| M-4 | 0.003 % | 0.042 % | 0.038 % | 3.21 % | Q_util, indicador, T_evap |
-| M-5 | 0.032 % | 0.147 % | 0.116 % | 3.75 % | Q_util |
+| M-1 | 0.107 % | 0.063 % | 0.044 % | 0.57 % | T_dis |
+| M-2 | 0.074 % | 0.030 % | 0.104 % | 2.40 % | W_el, indicador, T_cond, T_dis |
+| M-3 | 0.152 % | 0.019 % | 0.133 % | 3.15 % | T_evap, T_dis |
+| M-4 | 0.002 % | 0.047 % | 0.044 % | 2.93 % | Q_util, T_evap |
+| M-5 | 0.032 % | 0.151 % | 0.119 % | 3.28 % | Q_util |
 
 ### M-1
 
 | Segmentos / volúmenes | Q útil | W eléctrica | Indicador | T_evap °C | T_cond °C | T_dis °C | Carga (peor) | Válido | Tiempo |
 |---|---|---|---|---|---|---|---|---|---|
-| 30 / 6 | 9461.5 W | 3480.6 W | 2.7184 | 1.567 | 43.270 | 123.98 | 452.1 g | True | 9 s |
-| 60 / 12 | 9474.9 W | 3483.6 W | 2.7198 | 1.605 | 43.310 | 123.97 | 452.8 g | True | 11 s |
-| 120 / 24 | 9482.8 W | 3485.0 W | 2.7210 | 1.626 | 43.326 | 123.94 | 454.1 g | True | 16 s |
-| 240 / 48 | 9487.1 W | 3485.5 W | 2.7219 | 1.636 | 43.330 | 123.92 | 455.3 g | True | 34 s |
+| 30 / 6 | 9854.6 W | 3496.8 W | 2.8182 | 2.391 | 43.164 | 120.84 | 470.3 g | False | 206 s |
+| 60 / 12 | 9866.3 W | 3499.6 W | 2.8193 | 2.425 | 43.202 | 120.84 | 471.1 g | True | 12 s |
+| 120 / 24 | 9873.3 W | 3501.1 W | 2.8200 | 2.445 | 43.222 | 120.83 | 472.5 g | True | 16 s |
+| 240 / 48 | 9876.9 W | 3501.8 W | 2.8205 | 2.454 | 43.231 | 120.83 | 473.8 g | True | 24 s |
 
 
 ### M-2
 
 | Segmentos / volúmenes | Q útil | W eléctrica | Indicador | T_evap °C | T_cond °C | T_dis °C | Carga (peor) | Válido | Tiempo |
 |---|---|---|---|---|---|---|---|---|---|
-| 30 / 6 | 10196.0 W | 3661.6 W | 2.7845 | 3.672 | 45.641 | 124.04 | 360.6 g | True | 5 s |
-| 60 / 12 | 10200.8 W | 3665.1 W | 2.7833 | 3.693 | 45.693 | 124.13 | 365.0 g | True | 5 s |
-| 120 / 24 | 10205.6 W | 3665.2 W | 2.7844 | 3.703 | 45.691 | 124.09 | 371.6 g | True | 7 s |
-| 240 / 48 | 10209.4 W | 3664.3 W | 2.7862 | 3.707 | 45.673 | 124.02 | 377.6 g | True | 15 s |
+| 30 / 6 | 10475.2 W | 3693.6 W | 2.8360 | 4.308 | 45.907 | 122.76 | 366.5 g | True | 5 s |
+| 60 / 12 | 10478.3 W | 3697.0 W | 2.8343 | 4.326 | 45.959 | 122.86 | 370.6 g | True | 6 s |
+| 120 / 24 | 10482.3 W | 3697.1 W | 2.8353 | 4.333 | 45.957 | 122.83 | 374.7 g | True | 8 s |
+| 240 / 48 | 10486.0 W | 3695.9 W | 2.8372 | 4.336 | 45.934 | 122.75 | 379.7 g | True | 19 s |
 
 
 ### M-3
 
 | Segmentos / volúmenes | Q útil | W eléctrica | Indicador | T_evap °C | T_cond °C | T_dis °C | Carga (peor) | Válido | Tiempo |
 |---|---|---|---|---|---|---|---|---|---|
-| 30 / 6 | 8624.0 W | 3667.4 W | 2.3515 | 0.392 | 48.077 | 143.46 | 294.2 g | True | 24 s |
-| 60 / 12 | 8625.5 W | 3669.3 W | 2.3507 | 0.390 | 48.122 | 143.61 | 305.8 g | True | 17 s |
-| 120 / 24 | 8624.3 W | 3669.5 W | 2.3503 | 0.386 | 48.130 | 143.66 | 312.9 g | True | 38 s |
-| 240 / 48 | 8627.9 W | 3670.4 W | 2.3507 | 0.394 | 48.143 | 143.66 | 316.7 g | True | 51 s |
+| 30 / 6 | 8349.0 W | 3638.2 W | 2.2949 | 0.367 | 47.438 | 141.53 | 306.2 g | True | 16 s |
+| 60 / 12 | 8353.9 W | 3638.3 W | 2.2961 | 0.364 | 47.444 | 141.56 | 319.7 g | True | 14 s |
+| 120 / 24 | 8360.9 W | 3638.4 W | 2.2979 | 0.360 | 47.451 | 141.60 | 326.5 g | True | 28 s |
+| 240 / 48 | 8366.6 W | 3639.0 W | 2.2992 | 0.367 | 47.456 | 141.59 | 330.1 g | True | 48 s |
 
 
 ### M-4
 
 | Segmentos / volúmenes | Q útil | W eléctrica | Indicador | T_evap °C | T_cond °C | T_dis °C | Carga (peor) | Válido | Tiempo |
 |---|---|---|---|---|---|---|---|---|---|
-| 30 / 6 | 10825.0 W | 3663.6 W | 2.9547 | 0.389 | 47.993 | 143.21 | 296.5 g | True | 13 s |
-| 60 / 12 | 10822.6 W | 3664.6 W | 2.9533 | 0.386 | 48.018 | 143.30 | 309.3 g | True | 13 s |
-| 120 / 24 | 10820.1 W | 3665.2 W | 2.9521 | 0.382 | 48.034 | 143.37 | 315.9 g | True | 20 s |
-| 240 / 48 | 10823.0 W | 3666.1 W | 2.9521 | 0.390 | 48.049 | 143.38 | 319.5 g | True | 55 s |
+| 30 / 6 | 10843.8 W | 3636.4 W | 2.9820 | 0.366 | 47.400 | 141.42 | 307.6 g | True | 14 s |
+| 60 / 12 | 10841.3 W | 3637.6 W | 2.9803 | 0.363 | 47.429 | 141.52 | 320.3 g | True | 16 s |
+| 120 / 24 | 10838.7 W | 3638.3 W | 2.9791 | 0.360 | 47.448 | 141.59 | 326.6 g | True | 22 s |
+| 240 / 48 | 10841.6 W | 3639.3 W | 2.9790 | 0.368 | 47.463 | 141.61 | 330.0 g | True | 43 s |
 
 
 ### M-5
 
 | Segmentos / volúmenes | Q útil | W eléctrica | Indicador | T_evap °C | T_cond °C | T_dis °C | Carga (peor) | Válido | Tiempo |
 |---|---|---|---|---|---|---|---|---|---|
-| 30 / 6 | 19948.0 W | 4368.3 W | 4.5666 | 17.299 | 52.276 | 106.22 | 263.9 g | True | 11 s |
-| 60 / 12 | 19946.3 W | 4376.0 W | 4.5581 | 17.305 | 52.364 | 106.43 | 272.1 g | True | 9 s |
-| 120 / 24 | 19950.6 W | 4380.1 W | 4.5548 | 17.316 | 52.410 | 106.52 | 279.1 g | True | 16 s |
-| 240 / 48 | 19952.7 W | 4382.5 W | 4.5528 | 17.322 | 52.437 | 106.57 | 282.7 g | True | 38 s |
+| 30 / 6 | 19979.7 W | 4216.9 W | 4.7380 | 17.173 | 50.543 | 102.19 | 258.5 g | True | 8 s |
+| 60 / 12 | 19978.4 W | 4221.5 W | 4.7325 | 17.176 | 50.595 | 102.31 | 269.6 g | True | 10 s |
+| 120 / 24 | 19982.7 W | 4225.9 W | 4.7287 | 17.187 | 50.645 | 102.41 | 275.4 g | True | 9 s |
+| 240 / 48 | 19984.8 W | 4227.9 W | 4.7269 | 17.193 | 50.668 | 102.46 | 278.8 g | True | 24 s |
 
 
 ## intercambiadores
@@ -119,9 +121,9 @@ Criterio de N1: caudal ≤ 5 %, potencia al eje ≤ 8 %, descarga ≤ 5 K, como 
 | Frimetal CBN-21, evaporador a bomba (26/03/2026) | Fraccion humeda | 0 | 0 | — | validacion |
 | Frimetal CBN-21, condensador (16/03/2026) | Potencia | 1.23e+04 | 1.223e+04 | 0.6 % | coherencia |
 | Frimetal CBN-21, condensador (16/03/2026) | T aire salida [°C] | 40.12 | 39.9 | +0.22 K | coherencia |
-| Alfa Laval AlfaNova 27-30H (23/03/2026) | Potencia | 1.076e+04 | 1.05e+04 | 2.5 % | coherencia |
-| Alfa Laval AlfaNova 27-30H (23/03/2026) | T agua salida [°C] | 45.11 | 45 | +0.11 K | coherencia |
-| Alfa Laval AlfaNova 27-30H (23/03/2026) | Δp refrigerante por fricción [Pa] | 128.7 | 58 | 121.9 % | validacion |
+| Alfa Laval AlfaNova 27-30H (23/03/2026) | Potencia | 1.083e+04 | 1.05e+04 | 3.2 % | coherencia |
+| Alfa Laval AlfaNova 27-30H (23/03/2026) | T agua salida [°C] | 45.14 | 45 | +0.14 K | coherencia |
+| Alfa Laval AlfaNova 27-30H (23/03/2026) | Δp refrigerante por fricción [Pa] | 143 | 58 | 146.5 % | validacion |
 
 
 ## bandas
@@ -130,86 +132,86 @@ Criterio de N1: caudal ≤ 5 %, potencia al eje ≤ 8 %, descarga ≤ 5 K, como 
 
 | Modo | ΔQ útil (mín / máx) | ΔIndicador (mín / máx) |
 |---|---|---|
-| M-1 | -1.72 % / 0.00 % | -1.67 % / 0.00 % |
-| M-2 | -1.39 % / 0.00 % | -2.02 % / 0.00 % |
-| M-3 | -4.19 % / 0.00 % | -2.74 % / 0.00 % |
-| M-4 | -3.67 % / 0.00 % | -2.25 % / 0.00 % |
-| M-5 | -1.94 % / 0.00 % | -1.47 % / 0.00 % |
+| M-1 | -1.03 % / 0.01 % | -1.71 % / 0.03 % |
+| M-2 | -0.79 % / 0.00 % | -2.08 % / 0.00 % |
+| M-3 | -4.25 % / 0.00 % | -2.86 % / 0.00 % |
+| M-4 | -3.68 % / 0.00 % | -2.29 % / 0.00 % |
+| M-5 | -1.94 % / 0.00 % | -1.55 % / 0.00 % |
 
 ### M-1
 
 | Componente | Familia | Alternativa | Estado | ΔQ útil | ΔW eléctrica | ΔIndicador | ΔT_evap K | ΔT_cond K |
 |---|---|---|---|---|---|---|---|---|
-| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | 0.00 % | -0.00 % | 0.00 % | -0.00 | -0.00 |
-| bateria | tube_boiling | cooper_solo | evaluada | 0.00 % | -0.00 % | 0.00 % | -0.00 | -0.00 |
-| bateria | tube_condensation | ficha_cbn21_agregado | evaluada | -0.57 % | 1.12 % | -1.67 % | +0.05 | +0.75 |
-| placas | plate_boiling | asymptotic_cooper | evaluada | -1.72 % | -0.50 % | -1.22 % | -0.39 | -0.14 |
+| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
+| bateria | tube_boiling | cooper_solo | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
+| bateria | tube_condensation | ficha_cbn21_agregado | evaluada | -0.57 % | 1.16 % | -1.71 % | +0.05 | +0.76 |
+| placas | plate_boiling | asymptotic_cooper | evaluada | -1.03 % | -0.29 % | -0.74 % | -0.24 | -0.08 |
 | placas | plate_condensation | nusselt_film | no_evaluable | — | — | — | — | — |
-| placas | plate_condensation | equivalent_Re | evaluada | 0.00 % | -0.00 % | 0.00 % | -0.00 | -0.00 |
+| placas | plate_condensation | equivalent_Re | evaluada | 0.01 % | -0.02 % | 0.03 % | -0.00 | -0.01 |
 | placas | singlephase | chevron_generic | no_evaluable | — | — | — | — | — |
 
 
-Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -19.14 % en el indicador.
+Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -21.62 % en el indicador.
 
 ### M-2
 
 | Componente | Familia | Alternativa | Estado | ΔQ útil | ΔW eléctrica | ΔIndicador | ΔT_evap K | ΔT_cond K |
 |---|---|---|---|---|---|---|---|---|
-| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
-| bateria | tube_boiling | cooper_solo | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
-| bateria | tube_condensation | ficha_cbn21_agregado | evaluada | -0.68 % | 1.36 % | -2.02 % | +0.05 | +0.90 |
-| placas | plate_boiling | asymptotic_cooper | evaluada | -1.39 % | -0.45 % | -0.94 % | -0.33 | -0.14 |
-| placas | plate_condensation | nusselt_film | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
-| placas | plate_condensation | equivalent_Re | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
+| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | -0.00 % | -0.00 % | -0.00 % | -0.00 | -0.00 |
+| bateria | tube_boiling | cooper_solo | evaluada | -0.00 % | -0.00 % | -0.00 % | -0.00 | -0.00 |
+| bateria | tube_condensation | ficha_cbn21_agregado | evaluada | -0.70 % | 1.41 % | -2.08 % | +0.05 | +0.92 |
+| placas | plate_boiling | asymptotic_cooper | evaluada | -0.79 % | -0.26 % | -0.54 % | -0.19 | -0.08 |
+| placas | plate_condensation | nusselt_film | evaluada | -0.00 % | -0.00 % | -0.00 % | -0.00 | -0.00 |
+| placas | plate_condensation | equivalent_Re | evaluada | -0.00 % | -0.00 % | -0.00 % | -0.00 | -0.00 |
 | placas | singlephase | chevron_generic | no_evaluable | — | — | — | — | — |
 
 
-Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -12.33 % en el indicador.
+Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -13.50 % en el indicador.
 
 ### M-3
 
 | Componente | Familia | Alternativa | Estado | ΔQ útil | ΔW eléctrica | ΔIndicador | ΔT_evap K | ΔT_cond K |
 |---|---|---|---|---|---|---|---|---|
-| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | -2.59 % | -0.92 % | -1.69 % | -0.58 | -0.22 |
-| bateria | tube_boiling | cooper_solo | evaluada | -4.19 % | -1.49 % | -2.74 % | -0.94 | -0.35 |
-| bateria | tube_condensation | ficha_cbn21_agregado | evaluada | -0.00 % | -0.00 % | -0.00 % | -0.00 | -0.00 |
-| placas | plate_boiling | asymptotic_cooper | evaluada | -0.00 % | -0.00 % | -0.00 % | -0.00 | -0.00 |
+| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | -2.63 % | -0.88 % | -1.77 % | -0.58 | -0.20 |
+| bateria | tube_boiling | cooper_solo | evaluada | -4.25 % | -1.43 % | -2.86 % | -0.93 | -0.33 |
+| bateria | tube_condensation | ficha_cbn21_agregado | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
+| placas | plate_boiling | asymptotic_cooper | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
 | placas | plate_condensation | nusselt_film | no_evaluable | — | — | — | — | — |
-| placas | plate_condensation | equivalent_Re | evaluada | -1.06 % | 1.10 % | -2.14 % | +0.03 | +0.89 |
+| placas | plate_condensation | equivalent_Re | evaluada | -1.65 % | 0.94 % | -2.57 % | +0.03 | +0.75 |
 | placas | singlephase | chevron_generic | no_evaluable | — | — | — | — | — |
 
 
-Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -11.00 % en el indicador.
+Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -8.84 % en el indicador.
 
 ### M-4
 
 | Componente | Familia | Alternativa | Estado | ΔQ útil | ΔW eléctrica | ΔIndicador | ΔT_evap K | ΔT_cond K |
 |---|---|---|---|---|---|---|---|---|
-| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | -2.27 % | -0.90 % | -1.39 % | -0.58 | -0.20 |
-| bateria | tube_boiling | cooper_solo | evaluada | -3.67 % | -1.46 % | -2.25 % | -0.93 | -0.33 |
+| bateria | tube_boiling | gungor_winterton_horizontal | evaluada | -2.28 % | -0.88 % | -1.41 % | -0.58 | -0.20 |
+| bateria | tube_boiling | cooper_solo | evaluada | -3.68 % | -1.42 % | -2.29 % | -0.93 | -0.32 |
 | bateria | tube_condensation | ficha_cbn21_agregado | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
 | placas | plate_boiling | asymptotic_cooper | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
 | placas | plate_condensation | nusselt_film | no_evaluable | — | — | — | — | — |
-| placas | plate_condensation | equivalent_Re | evaluada | -0.25 % | 1.10 % | -1.34 % | +0.03 | +0.89 |
+| placas | plate_condensation | equivalent_Re | evaluada | -0.16 % | 0.67 % | -0.83 % | +0.02 | +0.53 |
 | placas | singlephase | chevron_generic | no_evaluable | — | — | — | — | — |
 
 
-Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -14.89 % en el indicador.
+Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -15.75 % en el indicador.
 
 ### M-5
 
 | Componente | Familia | Alternativa | Estado | ΔQ útil | ΔW eléctrica | ΔIndicador | ΔT_evap K | ΔT_cond K |
 |---|---|---|---|---|---|---|---|---|
 | bateria | tube_boiling | gungor_winterton_horizontal | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
-| bateria | tube_boiling | cooper_solo | evaluada | -1.94 % | -0.48 % | -1.47 % | -0.61 | -0.20 |
+| bateria | tube_boiling | cooper_solo | evaluada | -1.94 % | -0.40 % | -1.55 % | -0.61 | -0.18 |
 | bateria | tube_condensation | ficha_cbn21_agregado | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
 | placas | plate_boiling | asymptotic_cooper | evaluada | 0.00 % | 0.00 % | 0.00 % | +0.00 | +0.00 |
 | placas | plate_condensation | nusselt_film | no_evaluable | — | — | — | — | — |
-| placas | plate_condensation | equivalent_Re | evaluada | -0.05 % | 0.99 % | -1.03 % | +0.04 | +0.49 |
+| placas | plate_condensation | equivalent_Re | evaluada | -0.01 % | 0.21 % | -0.22 % | +0.01 | +0.10 |
 | placas | singlephase | chevron_generic | no_evaluable | — | — | — | — | — |
 
 
-Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -40.92 % en el indicador.
+Fuera de la banda, por estar fuera de su base geométrica: dittus_boelter en placas daría -43.66 % en el indicador.
 
 ## dominio
 
@@ -217,25 +219,25 @@ Compresor por polinomios de UNE-EN 12900 (15/10/2026): el dominio de validez es 
 
 | Punto | T_evap °C | T_cond °C | Relación de compresión | Zona del diagrama | Dominio del compresor | Válido | Admisible |
 |---|---|---|---|---|---|---|---|
-| M-1 diseño | 1.61 | 43.31 | 3.74 | sin_limites | dentro | True | True |
-| M-2 diseño | 3.69 | 45.69 | 3.69 | sin_limites | dentro | True | True |
-| M-3 diseño | 0.39 | 48.12 | 4.44 | refrigeracion_suplementaria | dentro | True | False |
-| M-4 diseño | 0.39 | 48.02 | 4.43 | refrigeracion_suplementaria | dentro | True | False |
-| M-5 diseño | 17.30 | 52.36 | 2.75 | fuera | fuera | True | False |
-| M-4 aire 12 °C | 4.57 | 49.61 | 3.96 | sin_limites | dentro | True | True |
-| M-4 aire 7 °C | 0.28 | 47.98 | 4.45 | refrigeracion_suplementaria | dentro | True | False |
-| M-4 aire 4 °C | -2.30 | 47.09 | 4.79 | refrigeracion_suplementaria | dentro | True | False |
-| M-4 aire 2 °C | -3.96 | 46.54 | 5.03 | refrigeracion_suplementaria | dentro | True | False |
-| M-4 aire 0 °C | -5.66 | 46.02 | 5.30 | fuera | fuera | True | False |
-| M-4 aire -2 °C | -7.44 | 45.49 | 5.60 | fuera | fuera | True | False |
-| M-4 aire -5 °C | -10.18 | 44.75 | 6.13 | fuera | fuera | True | False |
-| M-4 aire -7 °C | -12.07 | 44.27 | 6.54 | fuera | fuera | True | False |
-| M-4 aire -10 °C | -15.01 | 43.61 | 7.27 | fuera | fuera | True | False |
-| M-2 aire 20 °C | 2.74 | 31.10 | 2.54 | sin_limites | dentro | True | True |
-| M-2 aire 25 °C | 3.07 | 35.97 | 2.89 | sin_limites | dentro | True | True |
-| M-2 aire 30 °C | 3.39 | 40.83 | 3.27 | sin_limites | dentro | True | True |
-| M-2 aire 35 °C | 3.69 | 45.69 | 3.69 | sin_limites | dentro | True | True |
-| M-2 aire 40 °C | 3.98 | 50.56 | 4.15 | sin_limites | dentro | True | True |
+| M-1 diseño | 2.43 | 43.20 | 3.61 | sin_limites | dentro | True | True |
+| M-2 diseño | 4.33 | 45.96 | 3.63 | sin_limites | dentro | True | True |
+| M-3 diseño | 0.36 | 47.44 | 4.37 | sin_limites | dentro | True | False |
+| M-4 diseño | 0.36 | 47.43 | 4.37 | sin_limites | dentro | True | False |
+| M-5 diseño | 17.18 | 50.60 | 2.64 | fuera | fuera | True | False |
+| M-4 aire 12 °C | 4.55 | 48.97 | 3.90 | sin_limites | dentro | True | True |
+| M-4 aire 7 °C | 0.26 | 47.39 | 4.38 | sin_limites | dentro | True | False |
+| M-4 aire 4 °C | -2.32 | 46.54 | 4.72 | refrigeracion_suplementaria | dentro | True | False |
+| M-4 aire 2 °C | -3.98 | 46.02 | 4.96 | refrigeracion_suplementaria | dentro | True | False |
+| M-4 aire 0 °C | -5.68 | 45.52 | 5.23 | fuera | fuera | True | False |
+| M-4 aire -2 °C | -7.45 | 45.03 | 5.54 | fuera | fuera | True | False |
+| M-4 aire -5 °C | -10.19 | 44.32 | 6.06 | fuera | fuera | True | False |
+| M-4 aire -7 °C | -12.08 | 43.88 | 6.48 | fuera | fuera | True | False |
+| M-4 aire -10 °C | -15.01 | 43.26 | 7.20 | fuera | fuera | True | False |
+| M-2 aire 20 °C | 3.42 | 31.37 | 2.49 | sin_limites | dentro | True | True |
+| M-2 aire 25 °C | 3.73 | 36.24 | 2.84 | sin_limites | dentro | True | True |
+| M-2 aire 30 °C | 4.04 | 41.10 | 3.22 | sin_limites | dentro | True | True |
+| M-2 aire 35 °C | 4.33 | 45.96 | 3.63 | sin_limites | dentro | True | True |
+| M-2 aire 40 °C | 4.59 | 50.82 | 4.09 | sin_limites | dentro | True | True |
 
 
 ## incertidumbre
@@ -243,10 +245,10 @@ Compresor por polinomios de UNE-EN 12900 (15/10/2026): el dominio de validez es 
 | Modo | Factor dominante (indicador) | μ* del indicador | Evaluaciones | No válidas |
 |---|---|---|---|---|
 | M-1 | eta_electromecanico | 6.28 % | 59 | 0 |
-| M-2 | eta_electromecanico | 6.33 % | 59 | 0 |
-| M-3 | eta_electromecanico | 6.29 % | 59 | 0 |
-| M-4 | eta_electromecanico | 6.31 % | 59 | 0 |
-| M-5 | eta_electromecanico | 6.61 % | 59 | 0 |
+| M-2 | eta_electromecanico | 6.34 % | 59 | 0 |
+| M-3 | eta_electromecanico | 6.25 % | 59 | 5 |
+| M-4 | eta_electromecanico | 6.30 % | 59 | 0 |
+| M-5 | eta_electromecanico | 6.54 % | 59 | 1 |
 
 Rangos (decisión del autor, 29/09/2026). El ventilador no es factor: los 780 W son dato. El compresor entra como factor discreto: los dos extremos de la banda del error de ajuste de sus polinomios (decisión P3 del 15/10/2026): banda_desfavorable: caudal ×0.9921, potencia ×1.0083, descarga +1.65 K; banda_favorable: caudal ×1.0079, potencia ×0.9917, descarga -1.65 K.
 
@@ -264,24 +266,24 @@ Sensibilidad local, cambio frente al nominal:
 
 | Factor | Extremo | Valor | Válido | Q útil | W eléctrica | Indicador | Carga (peor) | T_dis |
 |---|---|---|---|---|---|---|---|---|
-| C1_aire | bajo | 0.4816 | sí | -0.10 % | +0.19 % | -0.29 % | +0.03 % | +0.36 K |
-| C1_aire | alto | 0.5323 | sí | +0.09 % | -0.17 % | +0.26 % | -0.10 % | -0.33 K |
-| Phi_placas | bajo | 1.1 | sí | -1.21 % | -0.23 % | -0.98 % | -0.86 % | +0.84 K |
-| Phi_placas | alto | 1.3 | sí | +3.10 % | +0.53 % | +2.56 % | +2.07 % | -2.12 K |
-| phi_md | alto | 1.3 | sí | -0.17 % | +0.33 % | -0.50 % | +0.79 % | +0.63 K |
-| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +5.87 % | -5.54 % | +0.00 % | -0.00 K |
-| eta_electromecanico | alto | 0.89 | sí | +0.00 % | -0.70 % | +0.70 % | +0.00 % | -0.00 K |
-| compresor banda_desfavorable | — | — | sí | -0.52 % | +0.62 % | -1.13 % | +0.10 % | +1.36 K |
-| compresor banda_favorable | — | — | sí | +0.52 % | -0.62 % | +1.14 % | -0.10 % | -1.36 K |
+| C1_aire | bajo | 0.4816 | sí | -0.09 % | +0.19 % | -0.28 % | +0.11 % | +0.34 K |
+| C1_aire | alto | 0.5323 | sí | +0.09 % | -0.17 % | +0.26 % | -0.18 % | -0.32 K |
+| Phi_placas | bajo | 1.1 | sí | -1.13 % | -0.16 % | -0.97 % | -0.82 % | +0.82 K |
+| Phi_placas | alto | 1.3 | sí | +2.79 % | +0.54 % | +2.24 % | +1.77 % | -1.74 K |
+| phi_md | alto | 1.3 | sí | -0.16 % | +0.33 % | -0.49 % | +0.87 % | +0.60 K |
+| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +5.88 % | -5.55 % | +0.00 % | +0.00 K |
+| eta_electromecanico | alto | 0.89 | sí | +0.00 % | -0.70 % | +0.70 % | +0.00 % | +0.00 K |
+| compresor banda_desfavorable | — | — | sí | -0.53 % | +0.61 % | -1.13 % | +0.14 % | +1.36 K |
+| compresor banda_favorable | — | — | sí | +0.52 % | -0.61 % | +1.14 % | -0.14 % | -1.36 K |
 
 Morris (r = 10, p = 4, semilla 20260929): μ* / σ del efecto elemental por rango completo del factor, en % del nominal (K para la descarga).
 
 | Factor | Q útil | Indicador | Carga (peor) | T_dis K |
 |---|---|---|---|---|
-| C1_aire (n = 10) | 0.18 / 0.01 | 0.54 / 0.02 | 0.11 / 0.14 | 0.67 / 0.02 |
-| Phi_placas (n = 10) | 4.21 / 0.21 | 3.40 / 0.20 | 2.84 / 0.39 | 2.88 / 0.15 |
-| phi_md (n = 10) | 0.17 / 0.00 | 0.49 / 0.02 | 0.58 / 0.06 | 0.61 / 0.01 |
-| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.28 / 0.11 | 0.00 / 0.00 | 0.00 / 0.00 |
+| C1_aire (n = 10) | 0.18 / 0.01 | 0.55 / 0.03 | 0.07 / 0.06 | 0.67 / 0.03 |
+| Phi_placas (n = 10) | 3.80 / 0.24 | 2.99 / 0.30 | 2.32 / 0.46 | 2.38 / 0.27 |
+| phi_md (n = 10) | 0.17 / 0.01 | 0.50 / 0.03 | 0.64 / 0.03 | 0.61 / 0.02 |
+| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.28 / 0.10 | 0.00 / 0.00 | 0.00 / 0.00 |
 
 
 ### M-2
@@ -290,24 +292,24 @@ Sensibilidad local, cambio frente al nominal:
 
 | Factor | Extremo | Valor | Válido | Q útil | W eléctrica | Indicador | Carga (peor) | T_dis |
 |---|---|---|---|---|---|---|---|---|
-| C1_aire | bajo | 0.4816 | sí | -0.13 % | +0.26 % | -0.38 % | -0.01 % | +0.47 K |
-| C1_aire | alto | 0.5323 | sí | +0.12 % | -0.24 % | +0.35 % | +0.01 % | -0.43 K |
-| Phi_placas | bajo | 1.1 | sí | -0.77 % | -0.25 % | -0.52 % | -0.43 % | +0.37 K |
-| Phi_placas | alto | 1.3 | sí | +1.90 % | +0.61 % | +1.28 % | +1.25 % | -0.89 K |
-| phi_md | alto | 1.3 | sí | -0.23 % | +0.46 % | -0.68 % | +1.06 % | +0.84 K |
-| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +5.95 % | -5.62 % | +0.00 % | +0.00 K |
-| eta_electromecanico | alto | 0.89 | sí | +0.00 % | -0.71 % | +0.71 % | +0.00 % | +0.00 K |
-| compresor banda_desfavorable | — | — | sí | -0.56 % | +0.62 % | -1.17 % | -0.04 % | +1.39 K |
-| compresor banda_favorable | — | — | sí | +0.56 % | -0.62 % | +1.18 % | +0.02 % | -1.40 K |
+| C1_aire | bajo | 0.4816 | sí | -0.13 % | +0.27 % | -0.40 % | -0.01 % | +0.48 K |
+| C1_aire | alto | 0.5323 | sí | +0.12 % | -0.24 % | +0.37 % | +0.01 % | -0.44 K |
+| Phi_placas | bajo | 1.1 | sí | -0.66 % | -0.22 % | -0.45 % | -0.51 % | +0.31 K |
+| Phi_placas | alto | 1.3 | sí | +1.61 % | +0.52 % | +1.09 % | +1.49 % | -0.74 K |
+| phi_md | alto | 1.3 | sí | -0.24 % | +0.48 % | -0.71 % | +0.77 % | +0.86 K |
+| eta_electromecanico | bajo | 0.82 | sí | -0.00 % | +5.97 % | -5.63 % | -0.00 % | -0.00 K |
+| eta_electromecanico | alto | 0.89 | sí | -0.00 % | -0.71 % | +0.71 % | -0.00 % | -0.00 K |
+| compresor banda_desfavorable | — | — | sí | -0.57 % | +0.61 % | -1.17 % | -0.01 % | +1.40 K |
+| compresor banda_favorable | — | — | sí | +0.56 % | -0.61 % | +1.18 % | -0.01 % | -1.40 K |
 
 Morris (r = 10, p = 4, semilla 20260929): μ* / σ del efecto elemental por rango completo del factor, en % del nominal (K para la descarga).
 
 | Factor | Q útil | Indicador | Carga (peor) | T_dis K |
 |---|---|---|---|---|
-| C1_aire (n = 10) | 0.25 / 0.01 | 0.73 / 0.03 | 0.03 / 0.03 | 0.90 / 0.03 |
-| Phi_placas (n = 10) | 2.59 / 0.16 | 1.71 / 0.13 | 1.49 / 0.27 | 1.22 / 0.09 |
-| phi_md (n = 10) | 0.23 / 0.01 | 0.68 / 0.03 | 0.97 / 0.25 | 0.84 / 0.01 |
-| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.33 / 0.07 | 0.00 / 0.00 | 0.00 / 0.00 |
+| C1_aire (n = 10) | 0.25 / 0.01 | 0.75 / 0.03 | 0.04 / 0.01 | 0.91 / 0.03 |
+| Phi_placas (n = 10) | 2.20 / 0.15 | 1.45 / 0.12 | 1.98 / 0.01 | 1.01 / 0.07 |
+| phi_md (n = 10) | 0.24 / 0.01 | 0.71 / 0.03 | 0.77 / 0.01 | 0.85 / 0.01 |
+| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.34 / 0.07 | 0.00 / 0.00 | 0.00 / 0.00 |
 
 
 ### M-3
@@ -316,24 +318,34 @@ Sensibilidad local, cambio frente al nominal:
 
 | Factor | Extremo | Valor | Válido | Q útil | W eléctrica | Indicador | Carga (peor) | T_dis |
 |---|---|---|---|---|---|---|---|---|
-| C1_aire | bajo | 0.4816 | sí | -0.28 % | -0.10 % | -0.18 % | +0.13 % | +0.17 K |
-| C1_aire | alto | 0.5323 | sí | +0.26 % | +0.09 % | +0.17 % | -0.12 % | -0.16 K |
-| Phi_placas | bajo | 1.1 | sí | +0.06 % | +0.45 % | -0.39 % | -1.53 % | +1.10 K |
-| Phi_placas | alto | 1.3 | sí | -0.94 % | -0.87 % | -0.07 % | +2.69 % | -2.11 K |
-| phi_md | alto | 1.3 | sí | -1.11 % | -0.39 % | -0.72 % | +0.65 % | +0.69 K |
-| eta_electromecanico | bajo | 0.82 | sí | -0.00 % | +5.95 % | -5.62 % | -0.00 % | -0.00 K |
-| eta_electromecanico | alto | 0.89 | sí | -0.00 % | -0.71 % | +0.71 % | -0.00 % | -0.00 K |
-| compresor banda_desfavorable | — | — | sí | -0.62 % | +0.62 % | -1.23 % | +0.10 % | +1.39 K |
-| compresor banda_favorable | — | — | sí | +0.61 % | -0.62 % | +1.24 % | -0.10 % | -1.39 K |
+| C1_aire | bajo | 0.4816 | sí | -0.29 % | -0.09 % | -0.19 % | +0.12 % | +0.18 K |
+| C1_aire | alto | 0.5323 | sí | +0.27 % | +0.09 % | +0.18 % | -0.12 % | -0.16 K |
+| Phi_placas | bajo | 1.1 | sí | +0.61 % | +0.24 % | +0.37 % | -0.28 % | +0.58 K |
+| Phi_placas | alto | 1.3 | sí | -1.36 % | -0.58 % | -0.78 % | +0.49 % | -1.39 K |
+| phi_md | alto | 1.3 | sí | -1.13 % | -0.38 % | -0.76 % | +0.63 % | +0.71 K |
+| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +5.94 % | -5.61 % | +0.00 % | +0.00 K |
+| eta_electromecanico | alto | 0.89 | sí | +0.00 % | -0.71 % | +0.71 % | +0.00 % | +0.00 K |
+| compresor banda_desfavorable | — | — | sí | -0.65 % | +0.62 % | -1.26 % | +0.13 % | +1.40 K |
+| compresor banda_favorable | — | — | sí | +0.65 % | -0.62 % | +1.27 % | -0.13 % | -1.40 K |
 
 Morris (r = 10, p = 4, semilla 20260929): μ* / σ del efecto elemental por rango completo del factor, en % del nominal (K para la descarga).
 
 | Factor | Q útil | Indicador | Carga (peor) | T_dis K |
 |---|---|---|---|---|
-| C1_aire (n = 10) | 0.54 / 0.01 | 0.35 / 0.02 | 0.23 / 0.01 | 0.34 / 0.01 |
-| Phi_placas (n = 10) | 1.14 / 0.42 | 0.52 / 0.64 | 3.90 / 1.37 | 3.00 / 0.58 |
-| phi_md (n = 10) | 1.11 / 0.01 | 0.72 / 0.04 | 0.65 / 0.03 | 0.70 / 0.01 |
-| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.29 / 0.05 | 0.00 / 0.00 | 0.00 / 0.00 |
+| C1_aire (n = 7) | 0.58 / 0.09 | 0.39 / 0.07 | 0.23 / 0.04 | 0.37 / 0.06 |
+| Phi_placas (n = 7) | 1.90 / 0.19 | 1.08 / 0.15 | 0.73 / 0.13 | 1.93 / 0.15 |
+| phi_md (n = 10) | 1.15 / 0.07 | 0.76 / 0.06 | 0.65 / 0.03 | 0.72 / 0.05 |
+| eta_electromecanico (n = 8) | 0.00 / 0.00 | 6.25 / 0.06 | 0.00 / 0.00 | 0.00 / 0.00 |
+
+Puntos no válidos (excluidos, no se relaja la tolerancia):
+
+| Valores | Residuo | Mensaje |
+|---|---|---|
+| C1_aire = 0.5323, Phi_placas = 1.167, phi_md = 1, eta_electromecanico = 0.8667 | 6.0e-05 | `xtol` termination condition is satisfied. |
+| C1_aire = 0.5323, Phi_placas = 1.167, phi_md = 1, eta_electromecanico = 0.82 | 6.0e-05 | `xtol` termination condition is satisfied. |
+| C1_aire = 0.5323, Phi_placas = 1.167, phi_md = 1, eta_electromecanico = 0.89 | 6.0e-05 | `xtol` termination condition is satisfied. |
+| C1_aire = 0.5323, Phi_placas = 1.167, phi_md = 1, eta_electromecanico = 0.89 | 6.0e-05 | `xtol` termination condition is satisfied. |
+| C1_aire = 0.5323, Phi_placas = 1.167, phi_md = 1, eta_electromecanico = 0.8433 | 6.0e-05 | `xtol` termination condition is satisfied. |
 
 
 ### M-4
@@ -342,24 +354,24 @@ Sensibilidad local, cambio frente al nominal:
 
 | Factor | Extremo | Valor | Válido | Q útil | W eléctrica | Indicador | Carga (peor) | T_dis |
 |---|---|---|---|---|---|---|---|---|
-| C1_aire | bajo | 0.4816 | sí | -0.25 % | -0.10 % | -0.15 % | +0.12 % | +0.18 K |
+| C1_aire | bajo | 0.4816 | sí | -0.25 % | -0.09 % | -0.15 % | +0.12 % | +0.18 K |
 | C1_aire | alto | 0.5323 | sí | +0.23 % | +0.09 % | +0.14 % | -0.11 % | -0.16 K |
-| Phi_placas | bajo | 1.1 | sí | -0.07 % | +0.32 % | -0.39 % | -0.80 % | +0.77 K |
-| Phi_placas | alto | 1.3 | sí | +0.17 % | -0.73 % | +0.91 % | +1.41 % | -1.76 K |
-| phi_md | alto | 1.3 | sí | -0.97 % | -0.38 % | -0.59 % | +0.60 % | +0.71 K |
-| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +5.95 % | -5.62 % | +0.00 % | +0.00 K |
+| Phi_placas | bajo | 1.1 | sí | -0.06 % | +0.24 % | -0.30 % | -0.26 % | +0.57 K |
+| Phi_placas | alto | 1.3 | sí | +0.13 % | -0.54 % | +0.68 % | +0.17 % | -1.30 K |
+| phi_md | alto | 1.3 | sí | -0.98 % | -0.37 % | -0.61 % | +0.60 % | +0.71 K |
+| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +5.94 % | -5.61 % | +0.00 % | +0.00 K |
 | eta_electromecanico | alto | 0.89 | sí | +0.00 % | -0.71 % | +0.71 % | +0.00 % | +0.00 K |
-| compresor banda_desfavorable | — | — | sí | -0.35 % | +0.63 % | -0.97 % | +0.03 % | +1.41 K |
-| compresor banda_favorable | — | — | sí | +0.34 % | -0.63 % | +0.98 % | -0.03 % | -1.42 K |
+| compresor banda_desfavorable | — | — | sí | -0.35 % | +0.62 % | -0.97 % | +0.06 % | +1.41 K |
+| compresor banda_favorable | — | — | sí | +0.34 % | -0.62 % | +0.96 % | -0.14 % | -1.39 K |
 
 Morris (r = 10, p = 4, semilla 20260929): μ* / σ del efecto elemental por rango completo del factor, en % del nominal (K para la descarga).
 
 | Factor | Q útil | Indicador | Carga (peor) | T_dis K |
 |---|---|---|---|---|
-| C1_aire (n = 10) | 0.47 / 0.01 | 0.28 / 0.01 | 0.21 / 0.01 | 0.34 / 0.01 |
-| Phi_placas (n = 10) | 0.23 / 0.02 | 1.23 / 0.11 | 2.03 / 0.39 | 2.44 / 0.23 |
-| phi_md (n = 10) | 0.98 / 0.00 | 0.59 / 0.03 | 0.61 / 0.03 | 0.71 / 0.01 |
-| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.31 / 0.05 | 0.00 / 0.00 | 0.00 / 0.00 |
+| C1_aire (n = 10) | 0.49 / 0.07 | 0.30 / 0.05 | 0.22 / 0.03 | 0.36 / 0.05 |
+| Phi_placas (n = 10) | 0.18 / 0.01 | 0.91 / 0.08 | 0.30 / 0.21 | 1.78 / 0.16 |
+| phi_md (n = 10) | 1.00 / 0.06 | 0.61 / 0.05 | 0.63 / 0.03 | 0.73 / 0.05 |
+| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.30 / 0.05 | 0.00 / 0.00 | 0.00 / 0.00 |
 
 
 ### M-5
@@ -368,22 +380,28 @@ Sensibilidad local, cambio frente al nominal:
 
 | Factor | Extremo | Valor | Válido | Q útil | W eléctrica | Indicador | Carga (peor) | T_dis |
 |---|---|---|---|---|---|---|---|---|
-| C1_aire | bajo | 0.4816 | sí | -0.52 % | -0.13 % | -0.39 % | -0.07 % | +0.21 K |
-| C1_aire | alto | 0.5323 | sí | +0.48 % | +0.12 % | +0.36 % | +0.07 % | -0.19 K |
-| Phi_placas | bajo | 1.1 | sí | -0.05 % | +1.09 % | -1.13 % | +0.50 % | +1.25 K |
-| Phi_placas | alto | 1.3 | sí | +0.11 % | -2.50 % | +2.69 % | -0.53 % | -2.91 K |
-| phi_md | alto | 1.3 | sí | -0.98 % | -0.24 % | -0.74 % | -0.07 % | +0.40 K |
-| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +6.21 % | -5.85 % | +0.00 % | +0.00 K |
-| eta_electromecanico | alto | 0.89 | sí | +0.00 % | -0.74 % | +0.74 % | +0.00 % | +0.00 K |
-| compresor banda_desfavorable | — | — | sí | -0.18 % | +0.51 % | -0.68 % | +0.07 % | +1.31 K |
-| compresor banda_favorable | — | — | sí | +0.17 % | -0.51 % | +0.69 % | -0.03 % | -1.31 K |
+| C1_aire | bajo | 0.4816 | NO | -0.53 % | -0.09 % | -0.44 % | -0.13 % | +0.24 K |
+| C1_aire | alto | 0.5323 | sí | +0.48 % | +0.11 % | +0.37 % | +0.09 % | -0.19 K |
+| Phi_placas | bajo | 1.1 | sí | -0.04 % | +0.83 % | -0.86 % | +0.51 % | +0.95 K |
+| Phi_placas | alto | 1.3 | sí | +0.08 % | -1.82 % | +1.93 % | -1.66 % | -2.08 K |
+| phi_md | alto | 1.3 | sí | -0.99 % | -0.19 % | -0.79 % | -0.13 % | +0.42 K |
+| eta_electromecanico | bajo | 0.82 | sí | +0.00 % | +6.16 % | -5.81 % | +0.00 % | +0.00 K |
+| eta_electromecanico | alto | 0.89 | sí | +0.00 % | -0.73 % | +0.74 % | +0.00 % | +0.00 K |
+| compresor banda_desfavorable | — | — | sí | -0.18 % | +0.49 % | -0.66 % | +0.05 % | +1.29 K |
+| compresor banda_favorable | — | — | sí | +0.17 % | -0.47 % | +0.64 % | -0.07 % | -1.27 K |
 
 Morris (r = 10, p = 4, semilla 20260929): μ* / σ del efecto elemental por rango completo del factor, en % del nominal (K para la descarga).
 
 | Factor | Q útil | Indicador | Carga (peor) | T_dis K |
 |---|---|---|---|---|
-| C1_aire (n = 10) | 0.98 / 0.02 | 0.76 / 0.04 | 0.21 / 0.03 | 0.41 / 0.01 |
-| Phi_placas (n = 10) | 0.16 / 0.01 | 3.63 / 0.32 | 0.80 / 0.25 | 4.01 / 0.35 |
-| phi_md (n = 10) | 0.98 / 0.01 | 0.75 / 0.05 | 0.11 / 0.03 | 0.41 / 0.01 |
-| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.61 / 0.11 | 0.00 / 0.00 | 0.00 / 0.00 |
+| C1_aire (n = 10) | 0.99 / 0.02 | 0.79 / 0.04 | 0.21 / 0.02 | 0.42 / 0.02 |
+| Phi_placas (n = 10) | 0.11 / 0.01 | 2.62 / 0.26 | 2.20 / 0.04 | 2.88 / 0.28 |
+| phi_md (n = 10) | 0.99 / 0.01 | 0.78 / 0.05 | 0.14 / 0.02 | 0.41 / 0.01 |
+| eta_electromecanico (n = 10) | 0.00 / 0.00 | 6.54 / 0.09 | 0.00 / 0.00 | 0.00 / 0.00 |
+
+Puntos no válidos (excluidos, no se relaja la tolerancia):
+
+| Valores | Residuo | Mensaje |
+|---|---|---|
+| C1_aire = 0.4816 | 2.8e-05 | `xtol` termination condition is satisfied. [arranque alternativo: pinzamientos 3 |
 

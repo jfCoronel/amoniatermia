@@ -46,16 +46,20 @@ unidades:
       # de selección, con la correlación de Martin, que es el único vínculo que
       # liga fricción y transferencia a través del ángulo. Procedimiento y
       # sensibilidad en `plate_hx.anchor_from_selection_point`.
-      #   valor central 71.6°, banda 67-74° recorriendo Phi en [1.10, 1.30] y
-      #   el recorte efectivo de placa entre sus dos lecturas posibles.
+      #   valor central 80.05°, banda 78.3-80.7° recorriendo Phi en [1.10, 1.30]
+      #   y la pérdida en puertos entre 0 y 770 Pa.
+      # REAJUSTADO el 03/12/2026 al corregir la fricción de Martin, que mezclaba
+      # Fanning y Darcy (antes 71.6°, banda 67-74°; ver
+      # `correlations.singlephase.martin_friction`). 80° queda en el extremo alto
+      # de los ángulos de placa H y del rango de Martin: se declara.
       # NO es un dato de catálogo y no debe presentarse como tal.
       # CORROBORACIÓN INDEPENDIENTE: la ficha designa los 29 canales como H, de
-      # alta transferencia. Un ángulo de 71° es de placa H. Las dos
+      # alta transferencia. Un ángulo de 80° es de placa H. Las dos
       # informaciones son ajenas entre sí y coinciden.
-      angulo_corrugacion_rad: 1.2497      # 71.6 grados
-      angulo_corrugacion_deg: 71.6
+      angulo_corrugacion_rad: 1.3972      # 80.05 grados
+      angulo_corrugacion_deg: 80.05
       angulo_procedencia: IDENTIFICADO_sobre_perdida_de_carga
-      angulo_banda_deg: [67.4, 73.9]
+      angulo_banda_deg: [78.3, 80.7]
       factor_alargamiento: 1.15    # Phi — SIGUE ESTIMADO. El punto de selección
                                    # no basta para resolverlo junto a beta y a
                                    # phi_c*phi_v: entra tres veces, en D_h, en
@@ -171,8 +175,9 @@ unidades:
       # traslada por pertenecer a la misma gama AlfaNova y llevar la misma
       # designación H de canal. Es una hipótesis de familia, se declara como
       # tal, y debe recorrerse en la sensibilidad del cap. 10 sobre la banda
-      # 67-74°. El valor anterior supuesto en los contrastes era 60°.
-      angulo_corrugacion_rad: 1.2497      # 71.6 grados
+      # 78-81° (67-74° antes de corregir Martin el 03/12/2026). El valor
+      # anterior supuesto en los contrastes era 60°.
+      angulo_corrugacion_rad: 1.3972      # 80.05 grados
       angulo_procedencia: ADOPTADO_del_27_30H
       factor_alargamiento: 1.15     # ESTIMADO, §9.6.2: "sigue siendo una
                                     # estimación sin dato oficial". El catálogo
@@ -230,19 +235,22 @@ pendientes:
 #
 # A DIFERENCIA DE BETA, NO ES ROBUSTO. Su banda la domina el factor de
 # alargamiento, que sigue estimado, y el convenio de área:
-#   Phi 1.10 -> 1.78     Phi 1.20 -> 1.36     Phi 1.30 -> 1.12
-#   área desarrollada 1.54   |   área proyectada 2.37
+#   Phi 1.10 -> 1.26     Phi 1.20 -> 1.05     Phi 1.30 -> 0.90
+#   área desarrollada 1.14   |   área proyectada 1.50
 # El número debe viajar SIEMPRE con el Phi y el convenio con que se obtuvo.
+# REAJUSTADO el 03/12/2026 al corregir la fricción de Martin (antes 1.537,
+# banda 1.12-2.06): con el Nusselt de Martin bien escrito el agua se lleva menos
+# resistencia y el refrigerante más, y la corrección de Nusselt baja a 1.14.
 producto_phi_c_phi_v:
-  valor: 1.537
+  valor: 1.140
   procedencia: ANCLADO_sobre_conductancia_global
   phi_adoptado: 1.15
   convenio_area: developed
-  banda: [1.12, 2.06]
+  banda: [0.90, 1.50]
   reparto_resistencias:
-    agua: 0.586
+    agua: 0.431
     pared: 0.096
-    refrigerante: 0.317
+    refrigerante: 0.473
 
 # --- Lo que la documentación del 18/09/2026 NO trae, y por qué ---
 #

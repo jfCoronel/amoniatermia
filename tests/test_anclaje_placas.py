@@ -70,12 +70,17 @@ def test_el_angulo_identificado_es_de_placa_H(anclaje, df):
 
     β sale de la pérdida de carga del agua, 7.93 kPa a 1.83 m³/h. La ficha, por
     otra vía que nada tiene que ver, designa los 29 canales como H, de alta
-    transferencia. Un ángulo de 71° es de placa H: las dos informaciones son
+    transferencia. Un ángulo de 80° es de placa H: las dos informaciones son
     ajenas entre sí y coinciden.
+
+    CORREGIDO el 03/12/2026 al reescribir la fricción de Martin, que mezclaba
+    Fanning y Darcy (comentario de F. J. González Gallero): β pasa de 71.6° a
+    80.05°. Queda en el extremo alto de las placas H y del rango de ángulos de
+    la base de Martin; se declara.
     """
     g = df.require("unidades.condensador_climatizacion.geometria")
     assert rel(anclaje.beta_c_deg, g["angulo_corrugacion_deg"]) < TOL
-    assert 60.0 < anclaje.beta_c_deg < 80.0          # zona de placa H
+    assert 60.0 < anclaje.beta_c_deg < 82.0          # zona de placa H, al borde
     assert "H" in g["nomenclatura_H"]
     assert g["angulo_procedencia"].startswith("IDENTIFICADO")
 
@@ -85,7 +90,8 @@ def test_el_angulo_es_robusto_al_factor_de_alargamiento(phi, df):
     """Lo que hace utilizable la identificación. Φ sigue estimado y entra tres
     veces —en D_h, en el área desarrollada y en el Reynolds—, pero β apenas se
     mueve: 68.7 a 72.7° sobre toda la banda. El resultado no descansa sobre la
-    suposición que queda abierta."""
+    suposición que queda abierta. (68.7 a 72.7° antes de corregir Martin el
+    03/12/2026; ahora 78.3 a 80.7°.)"""
     a = anchor_from_selection_point(Fluid("Ammonia"), Fluid("Water"), phi=phi)
     lo, hi = df.require("unidades.condensador_climatizacion.geometria."
                         "angulo_banda_deg")
@@ -95,19 +101,22 @@ def test_el_angulo_es_robusto_al_factor_de_alargamiento(phi, df):
 @pytest.mark.parametrize("dp_puerto", [0.0, 200.0, 400.0, 800.0])
 def test_el_angulo_es_robusto_a_la_perdida_de_puerto(dp_puerto):
     """La Δp de ficha incluye las pérdidas de entrada y salida, que no son de
-    la placa. Descontarlas entre 0 y el 10 % mueve β menos de 2.5°."""
+    la placa. Descontarlas entre 0 y el 10 % mueve β menos de 1.5° (menos de
+    2.5° antes de corregir Martin el 03/12/2026)."""
     a = anchor_from_selection_point(Fluid("Ammonia"), Fluid("Water"),
                                     port_loss_Pa=dp_puerto)
-    assert 69.0 < a.beta_c_deg < 74.0
+    assert 78.0 < a.beta_c_deg < 81.0
 
 
 def test_el_producto_esta_anclado_pero_NO_es_robusto(anclaje, df):
     """La otra cara, y hay que declararla con la misma claridad.
 
     φc·φv sí depende de lo que sigue supuesto: recorrer Φ de 1.10 a 1.30 lo
-    mueve de 1.78 a 1.12, un factor 1.6, y cambiar el convenio de área de
-    desarrollada a proyectada lo lleva a 2.37. El número no significa nada solo:
+    mueve de 1.26 a 0.90, un factor 1.4, y cambiar el convenio de área de
+    desarrollada a proyectada lo lleva a 1.50. El número no significa nada solo:
     debe viajar SIEMPRE con el Φ y el convenio con que se obtuvo.
+
+    Antes de corregir Martin (03/12/2026): 1.78 a 1.12, factor 1.6, y 2.37.
     """
     ref = df.require("producto_phi_c_phi_v")
     assert rel(anclaje.phi_c_phi_v, ref["valor"]) < TOL
@@ -116,23 +125,28 @@ def test_el_producto_esta_anclado_pero_NO_es_robusto(anclaje, df):
 
     bajo = anchor_from_selection_point(Fluid("Ammonia"), Fluid("Water"), phi=1.30)
     alto = anchor_from_selection_point(Fluid("Ammonia"), Fluid("Water"), phi=1.10)
-    assert alto.phi_c_phi_v / bajo.phi_c_phi_v > 1.4      # NO es robusto
+    assert alto.phi_c_phi_v / bajo.phi_c_phi_v > 1.3      # NO es robusto
     proy = anchor_from_selection_point(Fluid("Ammonia"), Fluid("Water"),
                                        area_convention="projected")
-    assert proy.phi_c_phi_v > 1.4 * anclaje.phi_c_phi_v
+    assert proy.phi_c_phi_v > 1.25 * anclaje.phi_c_phi_v
     assert proy.beta_c_deg == pytest.approx(anclaje.beta_c_deg)   # β no depende
 
 
 def test_el_reparto_de_resistencias_del_condensador_de_placas(anclaje):
-    """A diferencia de la batería, donde el aire se lleva el 73 %, aquí manda el
-    agua con el 59 %, y la pared de inoxidable pesa casi un 10 %: la misma razón
-    —RS-1 excluye el cobre— con el mismo efecto."""
+    """A diferencia de la batería, donde el aire se lleva el 73 %, aquí la
+    resistencia se reparte entre agua (43 %) y refrigerante (47 %), y la pared
+    de inoxidable pesa casi un 10 %: la misma razón —RS-1 excluye el cobre— con
+    el mismo efecto.
+
+    CAMBIA con la corrección de Martin del 03/12/2026. Antes mandaba el agua
+    con el 59 % (refrigerante 32 %) y α_refrigerante > α_agua; ahora el
+    Nusselt del agua sube y α_agua (8390) supera a α_refrigerante (7650)."""
     r = anclaje.reparto
     assert sum(r.values()) == pytest.approx(1.0)
-    assert 0.5 < r["agua"] < 0.65
-    assert 0.25 < r["refrigerante"] < 0.40
+    assert 0.38 < r["agua"] < 0.48
+    assert 0.42 < r["refrigerante"] < 0.52
     assert r["pared"] > 0.05                  # con cobre sería despreciable
-    assert anclaje.alpha_refrigerante > anclaje.alpha_agua
+    assert anclaje.alpha_agua > anclaje.alpha_refrigerante
 
 
 def test_el_ensuciamiento_no_se_cuenta_dos_veces(anclaje, df):

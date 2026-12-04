@@ -44,10 +44,10 @@ def test_phi_arrastra_el_angulo_y_el_producto():
     """Reanclar con otro Φ: β se mueve poco y φc·φv mucho (test_anclaje_placas)."""
     sus, _ = U.configuracion({"Phi_placas": 1.30})
     prod = sus["placas_alfanova:producto_phi_c_phi_v.valor"]
-    assert prod == pytest.approx(1.118, abs=0.01)
+    assert prod == pytest.approx(0.901, abs=0.01)   # 1.118 antes del 03/12/2026
     b27 = sus["placas_alfanova:unidades.condensador_climatizacion.geometria.angulo_corrugacion_rad"]
     b16 = sus["placas_alfanova:unidades.desrecalentador_acs.geometria.angulo_corrugacion_rad"]
-    assert b27 == b16 and 67.0 < np.degrees(b27) < 74.0
+    assert b27 == b16 and 77.0 < np.degrees(b27) < 81.0
 
 
 def test_el_rendimiento_electromecanico_se_reparte_sobre_el_motor():

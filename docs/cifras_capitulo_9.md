@@ -2,12 +2,10 @@
 
 Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelve a ejecutar cuando el modelo cambia.
 
-- Revisión del código: `37340a21b6a8362ab2d979b85ca7c0885825a3ca-dirty`
+- Revisión del código: `d0f7b5fe6987d18655fe5c2aea752ed3741bdd0a`
 - CoolProp 8.0.0
-- Generado: 2026-10-15 12:52
+- Generado: 2026-12-03 13:32
 - Secciones: compresor, semiempirico, m2, evaporador, carga, desrecalentador, modos, exergia, tabular, continuacion, malla_placas, residuo_entalpico, tabular_modos
-
-> **Aviso**: árbol de trabajo con cambios sin confirmar; estas cifras no son reproducibles tal cual (§6.12).
 
 ## compresor
 
@@ -107,17 +105,7 @@ Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelv
 | Catálogo, 46 (identificación) | ±2.71 % | ±4.72 % | ±3.35 K |
 | Envolvente de VAP, 49 (sin límites, 1450 rpm, 5 K) | ±5.71 % | ±13.73 % | ±25.34 K |
 
-### Ensayo de ampliación (15/10/2026): reidentificación sobre los 95 puntos, desviación máxima dentro de la muestra
-
-| Estructura | Parámetros | Caudal | Potencia al eje | Descarga |
-|---|---|---|---|---|
-| Vigente | 9 | 5.5 % | 12.7 % | 8.6 K |
-| + exponente de reexpansión libre | 10 | 5.3 % | 12.5 % | 8.3 K |
-| + fuga mezclada en la aspiración | 9 | 5.5 % | 12.7 % | 8.6 K |
-| + fuga mezclada y exponente | 10 | 5.3 % | 12.5 % | 8.4 K |
-| + las dos y η_ic con la relación de presiones | 11 | 5.2 % | 12.8 % | 8.6 K |
-| + las dos y pérdida mecánica con ΔP | 11 | 5.3 % | 12.4 % | 8.2 K |
-| Las cuatro | 12 | 5.2 % | 12.9 % | 9.1 K |
+Ensayo de ampliación: ver `docs/DECISIONES_2026_10_15.md` (los resultados se regeneran con `herramientas/compresor/ensayo_estructura.py`).
 
 ## m2
 
@@ -170,31 +158,31 @@ Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelv
 
 | Retorno | Caudal de ACS | Q recuperado | Margen / título de salida | Pared húmeda | T_cond | Válido |
 |---|---|---|---|---|---|---|
-| 25 °C | 40.8 kg/h | 1988 W | +1.27 K | 25 % | 42.99 °C | True |
-| 30 °C | 44.9 kg/h | 1929 W | +3.42 K | 25 % | 43.16 °C | True |
-| 35 °C | 50.3 kg/h | 1869 W | +5.62 K | 8 % | 43.31 °C | True |
-| 45 °C | 67.8 kg/h | 1731 W | +10.74 K | 0 % | 43.58 °C | True |
-| 55 °C | 113.1 kg/h | 1577 W | +16.59 K | 0 % | 43.80 °C | True |
-| 60 °C | 183.7 kg/h | 1495 W | +19.78 K | 0 % | 43.90 °C | True |
+| 25 °C | 48.4 kg/h | 2360 W | condensa, x = 0.967 | 24 % | 42.91 °C | True |
+| 30 °C | 50.9 kg/h | 2188 W | condensa, x = 0.985 | 28 % | 43.05 °C | True |
+| 35 °C | 54.8 kg/h | 2036 W | +0.47 K | 25 % | 43.20 °C | True |
+| 45 °C | 73.0 kg/h | 1866 W | +6.47 K | 0 % | 43.66 °C | True |
+| 55 °C | 119.6 kg/h | 1668 W | +13.60 K | 0 % | 44.01 °C | True |
+| 60 °C | 192.1 kg/h | 1563 W | +17.47 K | 0 % | 44.15 °C | True |
 
 ### Tabla 9.16 — barrido del retorno, M-3, impulsión 67 °C
 
 | Retorno | Caudal de ACS | Q recuperado | Margen / título de salida | Pared húmeda | T_cond | Válido |
 |---|---|---|---|---|---|---|
-| 25 °C | 49.6 kg/h | 2421 W | condensa, x = 0.975 | 36 % | 47.69 °C | True |
-| 30 °C | 53.2 kg/h | 2285 W | condensa, x = 0.991 | 31 % | 47.81 °C | True |
-| 35 °C | 59.0 kg/h | 2194 W | +1.06 K | 33 % | 48.12 °C | True |
-| 45 °C | 81.7 kg/h | 2088 W | +5.67 K | 0 % | 48.77 °C | True |
-| 55 °C | 139.8 kg/h | 1949 W | +11.42 K | 0 % | 49.25 °C | True |
-| 60 °C | 230.2 kg/h | 1873 W | +14.58 K | 0 % | 49.45 °C | True |
+| 25 °C | 59.4 kg/h | 2896 W | condensa, x = 0.917 | 24 % | 47.08 °C | True |
+| 30 °C | 62.6 kg/h | 2691 W | condensa, x = 0.941 | 27 % | 47.26 °C | True |
+| 35 °C | 66.9 kg/h | 2487 W | condensa, x = 0.966 | 23 % | 47.44 °C | True |
+| 45 °C | 84.6 kg/h | 2163 W | +1.93 K | 17 % | 48.01 °C | True |
+| 55 °C | 142.6 kg/h | 1989 W | +8.94 K | 0 % | 48.59 °C | True |
+| 60 °C | 232.5 kg/h | 1892 W | +12.84 K | 0 % | 48.79 °C | True |
 
 ### Tabla 9.15 — geometrías candidatas en el punto de diseño
 
 | Geometría | Área | Caudal de ACS | Q | Salida |
 |---|---|---|---|---|
-| AlfaNova 16-10H | 0.117 m² | 50.2 kg/h | 1866 W | vapor, +5.7 K |
-| AlfaNova 27, 10 placas | 0.255 m² | 54.4 kg/h | 2020 W | vapor, +0.7 K |
-| AlfaNova 27-30H | 0.894 m² | 65.4 kg/h | 2430 W | bifásico, x = 0.959 |
+| AlfaNova 16-10H | 0.117 m² | 54.7 kg/h | 2033 W | vapor, +0.6 K |
+| AlfaNova 27, 10 placas | 0.255 m² | 59.8 kg/h | 2223 W | bifásico, x = 0.983 |
+| AlfaNova 27-30H | 0.894 m² | 70.0 kg/h | 2603 W | bifásico, x = 0.944 |
 
 ## modos
 
@@ -202,11 +190,11 @@ Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelv
 
 | Modo | Residuo | Peor balance de componente | Converge | Válido | Evaluaciones | Arranque alternativo | Tiempo desde la estimación | p_k/p_0 | Δp placas / salto de saturación (M8) |
 |---|---|---|---|---|---|---|---|---|---|
-| M-1, ACS 35 → 67 °C | 2.6e-11 | 1.9e-11 | True | True | 59 | no | 12 s | 3.74 | 6.4 kPa / 0.15 K |
-| M-2 | 1.6e-11 | 4.1e-11 | True | True | 47 | no | 6 s | 3.69 | 4.6 kPa / 0.26 K |
-| M-3, ACS 35 → 67 °C | 2.6e-11 | 3.1e-09 | True | True | 68 | no | 26 s | 4.44 | 4.5 kPa / 0.09 K |
-| M-4 | 1.8e-10 | 1.3e-08 | True | True | 49 | no | 17 s | 4.43 | 4.3 kPa / 0.08 K |
-| M-5, ACS 15 → 52 °C | 2.2e-10 | 3.3e-11 | True | True | 40 | no | 11 s | 2.75 | 14.3 kPa / 0.26 K |
+| M-1, ACS 35 → 67 °C | 6.8e-12 | 8.3e-11 | True | True | 52 | no | 13 s | 3.61 | 6.3 kPa / 0.15 K |
+| M-2 | 1.1e-10 | 5.7e-11 | True | True | 40 | no | 7 s | 3.63 | 4.8 kPa / 0.26 K |
+| M-3, ACS 35 → 67 °C | 4.0e-11 | 3.2e-09 | True | True | 79 | no | 33 s | 4.37 | 4.2 kPa / 0.08 K |
+| M-4 | 8.4e-11 | 1.2e-08 | True | True | 50 | no | 19 s | 4.37 | 4.1 kPa / 0.08 K |
+| M-5, ACS 15 → 52 °C | 1.4e-10 | 3.6e-11 | True | True | 56 | no | 13 s | 2.64 | 13.5 kPa / 0.25 K |
 
 ## exergia
 
@@ -214,8 +202,8 @@ Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelv
 
 | Caso | Calor al ACS | Exergía del ACS | Subida del COP global | η_II |
 |---|---|---|---|---|
-| M-1, verano, ACS 10 → 60 °C | 2471 W | -5.4 W | 25.9 % | 0.250 |
-| M-3, invierno, ACS 10 → 60 °C | 3050 W | +271.1 W | 39.1 % | 0.240 |
+| M-1, verano, ACS 10 → 60 °C | 3120 W | -6.9 W | 31.4 % | 0.261 |
+| M-3, invierno, ACS 10 → 60 °C | 3783 W | +336.2 W | 53.3 % | 0.219 |
 
 ## tabular
 
@@ -223,8 +211,8 @@ Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelv
 
 | Backend de los intercambiadores | Residuo | Tiempo |
 |---|---|---|
-| HEOS | 1.6e-11 | 6 s |
-| BICUBIC&HEOS | 1.7e-12 | 4 s |
+| HEOS | 1.8e-11 | 8 s |
+| BICUBIC&HEOS | 2.0e-10 | 7 s |
 
 ## continuacion
 
@@ -232,11 +220,11 @@ Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelv
 
 | Modo | Evaluaciones | Tiempo | Residuo | Converge |
 |---|---|---|---|---|
-| M-1, ACS 35 → 67 °C | 60 | 12.3 s | 1.2e-11 | True |
-| M-2 | 53 | 6.9 s | 1.4e-11 | True |
-| M-3, ACS 35 → 67 °C | 57 | 20.9 s | 9.5e-11 | True |
-| M-4 | 50 | 16.7 s | 1.2e-11 | True |
-| M-5, ACS 15 → 52 °C | 41 | 11.3 s | 1.3e-10 | True |
+| M-1, ACS 35 → 67 °C | 78 | 20.0 s | 4.9e-12 | True |
+| M-2 | 53 | 8.7 s | 2.3e-11 | True |
+| M-3, ACS 35 → 67 °C | 106 | 37.9 s | 1.9e-10 | True |
+| M-4 | 53 | 16.4 s | 6.7e-11 | True |
+| M-5, ACS 15 → 52 °C | 33 | 7.4 s | 7.1e-10 | True |
 
 ## malla_placas
 
@@ -244,19 +232,19 @@ Generado por `notebooks/03_cifras_capitulo_9.py`. **No editar a mano**: se vuelv
 
 | Seguimiento de la frontera | 20 → 40 | 40 → 80 | 80 → 160 | 160 → 320 |
 |---|---|---|---|---|
-| sin | 3.2e-04 | 1.0e-04 | 5.4e-05 | 3.5e-05 |
-| con | 1.4e-03 | 3.1e-04 | 1.3e-04 | 5.8e-05 |
+| sin | 5.5e-04 | 1.0e-02 | 7.0e-03 | 3.5e-03 |
+| con | 1.4e-03 | 1.0e-03 | 2.1e-04 | 9.6e-05 |
 
-Con seguimiento, 10 volúmenes frente a 320: 0.39 %.
+Con seguimiento, 10 volúmenes frente a 320: 0.52 %.
 
 ### §9.5.4 — media logarítmica frente a aritmética (mismo caso)
 
 | Volúmenes | Diferencia relativa en la potencia |
 |---|---|
-| 20 | 1.4e-03 |
-| 40 | 3.6e-04 |
-| 80 | 8.9e-05 |
-| 160 | 2.2e-05 |
+| 20 | 1.6e-03 |
+| 40 | 1.7e-05 |
+| 80 | 1.1e-04 |
+| 160 | 2.7e-05 |
 
 ## residuo_entalpico
 
@@ -264,10 +252,10 @@ Con seguimiento, 10 volúmenes frente a 320: 0.39 %.
 
 | Segmentos de la batería | |R4| alcanzado | Residuo máximo | Converge |
 |---|---|---|---|
-| 50 | 3.2e-12 | 6.6e-12 | True |
-| 100 | 1.7e-11 | 1.7e-11 | True |
-| 200 | 9.4e-12 | 9.4e-12 | True |
-| 400 | 1.6e-11 | 1.6e-11 | True |
+| 50 | 2.3e-13 | 4.4e-12 | True |
+| 100 | 2.9e-11 | 2.9e-11 | True |
+| 200 | 1.5e-11 | 1.7e-11 | True |
+| 400 | 3.2e-11 | 3.2e-11 | True |
 
 ## tabular_modos
 
@@ -275,9 +263,9 @@ Con seguimiento, 10 volúmenes frente a 320: 0.39 %.
 
 | Modo | HEOS | Tabular | Factor | Diferencia en el indicador |
 |---|---|---|---|---|
-| M-1, ACS 35 → 67 °C | 12 s | 4 s | 3.1 | EER 9.2e-08 |
-| M-2 | 6 s | 3 s | 2.1 | EER 4.1e-08 |
-| M-3, ACS 35 → 67 °C | 26 s | 14 s | 1.8 | COP 3.9e-07 |
-| M-4 | 17 s | 11 s | 1.6 | COP 3.2e-07 |
-| M-5, ACS 15 → 52 °C | 12 s | 4 s | 2.8 | COP_global 3.7e-07 |
+| M-1, ACS 35 → 67 °C | 10 s | 6 s | 1.8 | EER 6.8e-08 |
+| M-2 | 5 s | 5 s | 1.1 | EER 3.8e-08 |
+| M-3, ACS 35 → 67 °C | 26 s | 15 s | 1.7 | COP 1.9e-08 |
+| M-4 | 15 s | 13 s | 1.2 | COP 2.8e-07 |
+| M-5, ACS 15 → 52 °C | 13 s | 5 s | 2.5 | COP_global 4.1e-07 |
 

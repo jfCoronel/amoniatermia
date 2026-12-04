@@ -25,8 +25,9 @@ def chevron_generic_f(Re, beta_c=None):
 @register(
     "friction", "martin_vdi",
     reference="Martin, H. (1996). Chem. Eng. Process. 35, 301-310; VDI Heat "
-              "Atlas. Factor de friccion de Fanning para placa corrugada, "
-              "funcion del angulo de corrugacion.",
+              "Atlas. Factor de friccion de Fanning (zeta/4) para placa "
+              "corrugada, funcion del angulo de corrugacion. Corregido el "
+              "03/12/2026: antes mezclaba Fanning y Darcy.",
     validity=Validity(
         ranges={},
         notes="Es la MISMA correlacion que `singlephase/martin_vdi` emplea para "

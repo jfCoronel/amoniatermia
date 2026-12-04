@@ -2,10 +2,12 @@
 
 Generado por `notebooks/07_cifras_capitulo_12.py`. **No editar a mano**: se vuelve a ejecutar cuando el modelo cambia.
 
-- Revisión del código: `1b8a86aad86f69ffd55f3d01b96ac909f7151f6b`
+- Revisión del código: `cb5e85ee82d388a5b0fb048316681caba2ac83e0-dirty`
 - CoolProp 8.0.0
-- Generado: 2026-10-20 15:15
+- Generado: 2026-12-04 08:20
 - Secciones: climas, frio, calor, variante, acs, desescarche, sin_envolvente, figuras
+
+> **Aviso**: árbol de trabajo con cambios sin confirmar; estas cifras no son reproducibles tal cual (§6.12).
 
 ## climas
 
@@ -23,64 +25,64 @@ Horas por intervalo de 1 K. Los climas de la norma, de las tablas B.1 y D.1 (la 
 
 ## frio
 
-Velocidad variable (decisión P4 del 15/10/2026): A a la velocidad máxima; B, C y D a la velocidad cuya capacidad iguala la carga parcial de la norma, o a la mínima (960 rpm) con marcha/paro si aun así la supera. Caudal fijo del ensayo A (12/7 °C): 0.4926 kg/s. Pdesignc = potencia en A, 10340 W. Cd = 0.9; sin auxiliares (cota superior); η_s,c = SEER/2.5 − 3 %. Ventilador a caudal y consumo constantes (decisión V3).
+Velocidad variable (decisión P4 del 15/10/2026): A a la velocidad máxima; B, C y D a la velocidad cuya capacidad iguala la carga parcial de la norma, o a la mínima (960 rpm) con marcha/paro si aun así la supera. Caudal fijo del ensayo A (12/7 °C): 0.5078 kg/s. Pdesignc = potencia en A, 10664 W. Cd = 0.9; sin auxiliares (cota superior); η_s,c = SEER/2.5 − 3 %. Ventilador a caudal y consumo constantes (decisión V3).
 
 | Condición | Aire | Agua entrada / salida | Potencia frigorífica | EER | Velocidad | Régimen | Descarga | Zona | Admisible |
 |---|---|---|---|---|---|---|---|---|---|
-| A | 35 °C | 12.00 / 7.00 °C | 10340 W | 2.809 | 1450 rpm | plena | 123.5 °C | sin_limites | sí |
-| B | 30 °C | 10.73 / 7.00 °C | 7709 W | 3.191 | 960 rpm | minima | 98.0 °C | sin_limites | sí |
-| C | 25 °C | 10.90 / 7.00 °C | 8070 W | 3.598 | 960 rpm | minima | 85.3 °C | sin_limites | sí |
-| D | 20 °C | 11.07 / 7.00 °C | 8422 W | 4.039 | 960 rpm | minima | 73.8 °C | sin_limites | sí |
+| A | 35 °C | 12.00 / 6.99 °C | 10664 W | 2.868 | 1450 rpm | plena | 122.0 °C | sin_limites | sí |
+| B | 30 °C | 10.71 / 7.00 °C | 7907 W | 3.258 | 960 rpm | minima | 96.8 °C | sin_limites | sí |
+| C | 25 °C | 10.89 / 7.00 °C | 8279 W | 3.679 | 960 rpm | minima | 84.2 °C | sin_limites | sí |
+| D | 20 °C | 11.06 / 7.00 °C | 8643 W | 4.137 | 960 rpm | minima | 72.8 °C | sin_limites | sí |
 
 | Clima | SEER | η_s,c | Demanda anual | SEER a velocidad fija (marcha/paro a 1450 rpm) |
 |---|---|---|---|---|
-| medio | 3.179 | 124.2 % | 9864 kWh | 2.967 |
-| Sevilla | 3.128 | 122.1 % | 18147 kWh | 2.937 |
-| Madrid | 3.157 | 123.3 % | 12583 kWh | 2.959 |
-| Burgos | 3.128 | 122.1 % | 5807 kWh | 2.865 |
+| medio | 3.254 | 127.2 % | 10172 kWh | 3.037 |
+| Sevilla | 3.200 | 125.0 % | 18715 kWh | 3.006 |
+| Madrid | 3.230 | 126.2 % | 12977 kWh | 3.029 |
+| Burgos | 3.204 | 125.2 % | 5989 kWh | 2.935 |
 
 
 ## calor
 
-Velocidad variable (decisión P4 del 15/10/2026): TOL real, Tbiv y Pdesignh con los puntos a la velocidad máxima; en cada punto de la norma por encima de la TOL, el equipo a la velocidad cuya capacidad iguala la carga parcial, o a la mínima (960 rpm) con marcha/paro si aun así la supera. Motor y transmisión con rendimiento constante y ventilador a caudal y consumo constantes (decisiones V2 y V3). TOL real: la temperatura entera más baja desde la que todos los puntos son admisibles (solo la zona sin límites del diagrama y descarga ≤ 140 °C). Por debajo, apoyo eléctrico con COP 1. Pdesignh con Tbiv = TOL real, como declara el mercado (decisión 7 corregida el 02/10/2026); la Tbiv máxima de la norma, como sensibilidad. Cd = 0.9; sin desescarche ni auxiliares: cota superior. η_s,h = SCOP/2.5 − 3 %. Caudales fijos del ensayo nominal A7/6: 35 °C 0.5342 kg/s, 45 °C 0.5178 kg/s, 55 °C 0.3189 kg/s.
+Velocidad variable (decisión P4 del 15/10/2026): TOL real, Tbiv y Pdesignh con los puntos a la velocidad máxima; en cada punto de la norma por encima de la TOL, el equipo a la velocidad cuya capacidad iguala la carga parcial, o a la mínima (960 rpm) con marcha/paro si aun así la supera. Motor y transmisión con rendimiento constante y ventilador a caudal y consumo constantes (decisiones V2 y V3). TOL real: la temperatura entera más baja desde la que todos los puntos son admisibles (solo la zona sin límites del diagrama y descarga ≤ 140 °C). Por debajo, apoyo eléctrico con COP 1. Pdesignh con Tbiv = TOL real, como declara el mercado (decisión 7 corregida el 02/10/2026); la Tbiv máxima de la norma, como sensibilidad. Cd = 0.9; sin desescarche ni auxiliares: cota superior. η_s,h = SCOP/2.5 − 3 %. Caudales fijos del ensayo nominal A7/6: 35 °C 0.5355 kg/s, 45 °C 0.5187 kg/s, 55 °C 0.3192 kg/s.
 
 | Aplicación | Clima | TOL real | TOL de la norma | Tbiv | Pdesignh | SCOP | η_s,h | Calor del apoyo | SCOP con Tbiv máxima (velocidad máxima) | SCOP a velocidad fija |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 35 °C | medio | -3 °C | no | -3 °C | 10.77 kW | 2.591 | 101 % | 10.4 % | 2.427 (Tbiv 2 °C) | 2.574 |
-| 35 °C | calido | 2 °C | sí | 2 °C | 9.39 kW | 3.529 | 138 % | 0.0 % | 3.477 (Tbiv 7 °C) | 3.384 |
-| 35 °C | frio | -6 °C | no | -6 °C | 12.22 kW | 2.191 | 85 % | 18.7 % | 2.186 (Tbiv -6 °C) | 2.186 |
-| 35 °C | Sevilla | 3 °C | — | 3 °C | 9.73 kW | 3.576 | 140 % | 1.7 % | 3.460 (Tbiv 3 °C) | 3.460 |
-| 35 °C | Madrid | -2 °C | — | -2 °C | 8.56 kW | 3.132 | 122 % | 2.2 % | 3.129 (Tbiv 2 °C) | 3.068 |
-| 35 °C | Burgos | -2 °C | — | -2 °C | 9.04 kW | 2.924 | 114 % | 4.7 % | 2.805 (Tbiv 2 °C) | 2.889 |
-| 45 °C | medio | 1 °C | no | 1 °C | 15.50 kW | 1.875 | 72 % | 31.7 % | 1.860 (Tbiv 2 °C) | 1.865 |
-| 45 °C | calido | 5 °C | no | 5 °C | 12.96 kW | 2.976 | 116 % | 5.8 % | 2.903 (Tbiv 7 °C) | 2.902 |
-| 45 °C | frio | -1 °C | no | -1 °C | 18.79 kW | 1.541 | 59 % | 48.0 % | 1.541 (Tbiv -1 °C) | 1.541 |
-| 45 °C | Sevilla | 5 °C | — | 5 °C | 12.14 kW | 3.032 | 118 % | 7.4 % | 2.958 (Tbiv 5 °C) | 2.958 |
-| 45 °C | Madrid | 2 °C | — | 2 °C | 12.63 kW | 2.386 | 92 % | 16.4 % | 2.359 (Tbiv 2 °C) | 2.359 |
-| 45 °C | Burgos | 2 °C | — | 2 °C | 13.29 kW | 1.996 | 77 % | 27.9 % | 1.982 (Tbiv 2 °C) | 1.982 |
-| 55 °C | medio | 3 °C | no | 3 °C | 19.05 kW | 1.557 | 59 % | 47.9 % | 1.553 (Tbiv 3 °C) | 1.553 |
-| 55 °C | calido | 8 °C | no | 8 °C | 19.79 kW | 2.104 | 81 % | 26.7 % | 2.083 (Tbiv 8 °C) | 2.083 |
-| 55 °C | frio | 1 °C | no | 1 °C | 22.71 kW | 1.334 | 50 % | 63.3 % | 1.332 (Tbiv 1 °C) | 1.332 |
-| 55 °C | Sevilla | 6 °C | — | 6 °C | 13.80 kW | 2.787 | 108 % | 11.3 % | 2.733 (Tbiv 6 °C) | 2.733 |
-| 55 °C | Madrid | 3 °C | — | 3 °C | 13.92 kW | 2.095 | 81 % | 24.1 % | 2.080 (Tbiv 3 °C) | 2.080 |
-| 55 °C | Burgos | 3 °C | — | 3 °C | 14.66 kW | 1.730 | 66 % | 38.6 % | 1.722 (Tbiv 3 °C) | 1.722 |
+| 35 °C | medio | -4 °C | no | -4 °C | 9.83 kW | 2.725 | 106 % | 7.0 % | 2.516 (Tbiv 2 °C) | 2.704 |
+| 35 °C | calido | 2 °C | sí | 2 °C | 9.41 kW | 3.560 | 139 % | 0.0 % | 3.513 (Tbiv 7 °C) | 3.426 |
+| 35 °C | frio | -6 °C | no | -6 °C | 12.26 kW | 2.201 | 85 % | 18.7 % | 2.199 (Tbiv -6 °C) | 2.199 |
+| 35 °C | Sevilla | 3 °C | — | 3 °C | 9.75 kW | 3.606 | 141 % | 1.7 % | 3.500 (Tbiv 3 °C) | 3.500 |
+| 35 °C | Madrid | -2 °C | — | -2 °C | 8.58 kW | 3.156 | 123 % | 2.2 % | 3.158 (Tbiv 2 °C) | 3.100 |
+| 35 °C | Burgos | -2 °C | — | -2 °C | 9.06 kW | 2.944 | 115 % | 4.7 % | 2.827 (Tbiv 2 °C) | 2.916 |
+| 45 °C | medio | 1 °C | no | 1 °C | 15.54 kW | 1.881 | 72 % | 31.7 % | 1.867 (Tbiv 2 °C) | 1.873 |
+| 45 °C | calido | 5 °C | no | 5 °C | 12.99 kW | 2.997 | 117 % | 5.8 % | 2.930 (Tbiv 7 °C) | 2.930 |
+| 45 °C | frio | -2 °C | no | -2 °C | 17.05 kW | 1.682 | 64 % | 39.2 % | 1.682 (Tbiv -2 °C) | 1.682 |
+| 45 °C | Sevilla | 5 °C | — | 5 °C | 12.16 kW | 3.054 | 119 % | 7.4 % | 2.987 (Tbiv 5 °C) | 2.987 |
+| 45 °C | Madrid | 1 °C | — | 1 °C | 11.31 kW | 2.576 | 100 % | 11.3 % | 2.557 (Tbiv 2 °C) | 2.541 |
+| 45 °C | Burgos | 1 °C | — | 1 °C | 11.92 kW | 2.208 | 85 % | 20.1 % | 2.187 (Tbiv 2 °C) | 2.189 |
+| 55 °C | medio | 3 °C | no | 3 °C | 19.10 kW | 1.561 | 59 % | 47.9 % | 1.559 (Tbiv 3 °C) | 1.559 |
+| 55 °C | calido | 8 °C | no | 8 °C | 19.84 kW | 2.116 | 82 % | 26.7 % | 2.098 (Tbiv 8 °C) | 2.098 |
+| 55 °C | frio | 1 °C | no | 1 °C | 22.78 kW | 1.336 | 50 % | 63.3 % | 1.335 (Tbiv 1 °C) | 1.335 |
+| 55 °C | Sevilla | 6 °C | — | 6 °C | 13.84 kW | 2.812 | 109 % | 11.3 % | 2.765 (Tbiv 6 °C) | 2.765 |
+| 55 °C | Madrid | 3 °C | — | 3 °C | 13.96 kW | 2.107 | 81 % | 24.1 % | 2.095 (Tbiv 3 °C) | 2.095 |
+| 55 °C | Burgos | 3 °C | — | 3 °C | 14.70 kW | 1.736 | 66 % | 38.6 % | 1.730 (Tbiv 3 °C) | 1.730 |
 
 ### Puntos del clima medio a 35 °C
 
 | Aire | Agua entrada / salida | Carga | Potencia | COP | Velocidad | Régimen | Descarga | Zona | Admisible |
 |---|---|---|---|---|---|---|---|---|---|
-| -3 °C | 28.70 / 32.22 °C | 7868 W | 7868 W | 2.794 | 1450 rpm | plena | 135.3 °C | sin_limites | sí |
-| 2 °C | 26.94 / 29.98 °C | 5797 W | 6793 W | 3.150 | 960 rpm | minima | 104.6 °C | sin_limites | sí |
-| 7 °C | 23.31 / 27.00 °C | 3727 W | 8248 W | 3.891 | 960 rpm | minima | 84.6 °C | sin_limites | sí |
-| 12 °C | 19.57 / 24.00 °C | 1656 W | 9888 W | 4.835 | 960 rpm | minima | 68.7 °C | sin_limites | sí |
+| -4 °C | 29.29 / 32.67 °C | 7558 W | 7558 W | 2.713 | 1450 rpm | plena | 139.1 °C | sin_limites | sí |
+| 2 °C | 26.96 / 30.00 °C | 5291 W | 6807 W | 3.171 | 960 rpm | minima | 103.5 °C | sin_limites | sí |
+| 7 °C | 23.31 / 27.00 °C | 3401 W | 8265 W | 3.923 | 960 rpm | minima | 83.5 °C | sin_limites | sí |
+| 12 °C | 19.58 / 24.00 °C | 1512 W | 9907 W | 4.879 | 960 rpm | minima | 67.7 °C | sin_limites | sí |
 
 ### Puntos del clima medio a 55 °C
 
 | Aire | Agua entrada / salida | Carga | Potencia | COP | Velocidad | Régimen | Descarga | Zona | Admisible |
 |---|---|---|---|---|---|---|---|---|---|
-| 3 °C | 33.65 / 40.80 °C | 9526 W | 9526 W | 2.901 | 1450 rpm | plena | 139.7 °C | sin_limites | sí |
-| 7 °C | 30.04 / 36.00 °C | 6595 W | 7943 W | 3.338 | 960 rpm | minima | 106.5 °C | sin_limites | sí |
-| 12 °C | 22.74 / 30.00 °C | 2931 W | 9680 W | 4.362 | 960 rpm | minima | 80.4 °C | sin_limites | sí |
+| 3 °C | 33.64 / 40.80 °C | 9552 W | 9552 W | 2.934 | 1450 rpm | plena | 137.5 °C | sin_limites | sí |
+| 7 °C | 30.03 / 36.00 °C | 6613 W | 7963 W | 3.373 | 960 rpm | minima | 104.9 °C | sin_limites | sí |
+| 12 °C | 22.73 / 30.00 °C | 2939 W | 9706 W | 4.419 | 960 rpm | minima | 78.9 °C | sin_limites | sí |
 
 
 ## variante
@@ -89,24 +91,24 @@ Sensibilidad (decisión 6): la misma máquina con tapa de cilindro refrigerada, 
 
 | Aplicación | Clima | TOL real | TOL de la norma | Tbiv | Pdesignh | SCOP | η_s,h | Calor del apoyo | SCOP con Tbiv máxima (velocidad máxima) | SCOP a velocidad fija |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 35 °C | medio | -3 °C | no | -3 °C | 10.77 kW | 2.591 | 101 % | 10.4 % | 2.427 (Tbiv 2 °C) | 2.574 |
-| 35 °C | calido | 2 °C | sí | 2 °C | 9.39 kW | 3.529 | 138 % | 0.0 % | 3.477 (Tbiv 7 °C) | 3.384 |
-| 35 °C | frio | -6 °C | no | -6 °C | 12.22 kW | 2.191 | 85 % | 18.7 % | 2.186 (Tbiv -6 °C) | 2.186 |
-| 35 °C | Sevilla | 3 °C | — | 3 °C | 9.73 kW | 3.576 | 140 % | 1.7 % | 3.460 (Tbiv 3 °C) | 3.460 |
-| 35 °C | Madrid | -2 °C | — | -2 °C | 8.56 kW | 3.132 | 122 % | 2.2 % | 3.129 (Tbiv 2 °C) | 3.068 |
-| 35 °C | Burgos | -2 °C | — | -2 °C | 9.04 kW | 2.924 | 114 % | 4.7 % | 2.805 (Tbiv 2 °C) | 2.889 |
-| 45 °C | medio | 1 °C | no | 1 °C | 15.50 kW | 1.875 | 72 % | 31.7 % | 1.860 (Tbiv 2 °C) | 1.865 |
-| 45 °C | calido | 5 °C | no | 5 °C | 12.96 kW | 2.976 | 116 % | 5.8 % | 2.903 (Tbiv 7 °C) | 2.902 |
-| 45 °C | frio | -1 °C | no | -1 °C | 18.79 kW | 1.541 | 59 % | 48.0 % | 1.541 (Tbiv -1 °C) | 1.541 |
-| 45 °C | Sevilla | 5 °C | — | 5 °C | 12.14 kW | 3.032 | 118 % | 7.4 % | 2.958 (Tbiv 5 °C) | 2.958 |
-| 45 °C | Madrid | 2 °C | — | 2 °C | 12.63 kW | 2.386 | 92 % | 16.4 % | 2.359 (Tbiv 2 °C) | 2.359 |
-| 45 °C | Burgos | 2 °C | — | 2 °C | 13.29 kW | 1.996 | 77 % | 27.9 % | 1.982 (Tbiv 2 °C) | 1.982 |
-| 55 °C | medio | 3 °C | no | 3 °C | 19.05 kW | 1.557 | 59 % | 47.9 % | 1.553 (Tbiv 3 °C) | 1.553 |
-| 55 °C | calido | 8 °C | no | 8 °C | 19.79 kW | 2.104 | 81 % | 26.7 % | 2.083 (Tbiv 8 °C) | 2.083 |
-| 55 °C | frio | 1 °C | no | 1 °C | 22.71 kW | 1.334 | 50 % | 63.3 % | 1.332 (Tbiv 1 °C) | 1.332 |
-| 55 °C | Sevilla | 6 °C | — | 6 °C | 13.80 kW | 2.787 | 108 % | 11.3 % | 2.733 (Tbiv 6 °C) | 2.733 |
-| 55 °C | Madrid | 3 °C | — | 3 °C | 13.92 kW | 2.095 | 81 % | 24.1 % | 2.080 (Tbiv 3 °C) | 2.080 |
-| 55 °C | Burgos | 3 °C | — | 3 °C | 14.66 kW | 1.730 | 66 % | 38.6 % | 1.722 (Tbiv 3 °C) | 1.722 |
+| 35 °C | medio | -4 °C | no | -4 °C | 9.83 kW | 2.725 | 106 % | 7.0 % | 2.516 (Tbiv 2 °C) | 2.704 |
+| 35 °C | calido | 2 °C | sí | 2 °C | 9.41 kW | 3.560 | 139 % | 0.0 % | 3.513 (Tbiv 7 °C) | 3.426 |
+| 35 °C | frio | -6 °C | no | -6 °C | 12.26 kW | 2.201 | 85 % | 18.7 % | 2.199 (Tbiv -6 °C) | 2.199 |
+| 35 °C | Sevilla | 3 °C | — | 3 °C | 9.75 kW | 3.606 | 141 % | 1.7 % | 3.500 (Tbiv 3 °C) | 3.500 |
+| 35 °C | Madrid | -2 °C | — | -2 °C | 8.58 kW | 3.156 | 123 % | 2.2 % | 3.158 (Tbiv 2 °C) | 3.100 |
+| 35 °C | Burgos | -2 °C | — | -2 °C | 9.06 kW | 2.944 | 115 % | 4.7 % | 2.827 (Tbiv 2 °C) | 2.916 |
+| 45 °C | medio | 1 °C | no | 1 °C | 15.54 kW | 1.881 | 72 % | 31.7 % | 1.867 (Tbiv 2 °C) | 1.873 |
+| 45 °C | calido | 5 °C | no | 5 °C | 12.99 kW | 2.997 | 117 % | 5.8 % | 2.930 (Tbiv 7 °C) | 2.930 |
+| 45 °C | frio | -2 °C | no | -2 °C | 17.05 kW | 1.682 | 64 % | 39.2 % | 1.682 (Tbiv -2 °C) | 1.682 |
+| 45 °C | Sevilla | 5 °C | — | 5 °C | 12.16 kW | 3.054 | 119 % | 7.4 % | 2.987 (Tbiv 5 °C) | 2.987 |
+| 45 °C | Madrid | 1 °C | — | 1 °C | 11.31 kW | 2.576 | 100 % | 11.3 % | 2.557 (Tbiv 2 °C) | 2.541 |
+| 45 °C | Burgos | 1 °C | — | 1 °C | 11.92 kW | 2.208 | 85 % | 20.1 % | 2.187 (Tbiv 2 °C) | 2.189 |
+| 55 °C | medio | 3 °C | no | 3 °C | 19.10 kW | 1.561 | 59 % | 47.9 % | 1.559 (Tbiv 3 °C) | 1.559 |
+| 55 °C | calido | 8 °C | no | 8 °C | 19.84 kW | 2.116 | 82 % | 26.7 % | 2.098 (Tbiv 8 °C) | 2.098 |
+| 55 °C | frio | 1 °C | no | 1 °C | 22.78 kW | 1.336 | 50 % | 63.3 % | 1.335 (Tbiv 1 °C) | 1.335 |
+| 55 °C | Sevilla | 6 °C | — | 6 °C | 13.84 kW | 2.812 | 109 % | 11.3 % | 2.765 (Tbiv 6 °C) | 2.765 |
+| 55 °C | Madrid | 3 °C | — | 3 °C | 13.96 kW | 2.107 | 81 % | 24.1 % | 2.095 (Tbiv 3 °C) | 2.095 |
+| 55 °C | Burgos | 3 °C | — | 3 °C | 14.70 kW | 1.736 | 66 % | 38.6 % | 1.730 (Tbiv 3 °C) | 1.730 |
 
 
 ## acs
@@ -115,12 +117,12 @@ Perfil L (Qref = 11.655 kWh/día, UNE-EN 16147), demanda repartida por igual en 
 
 | Clima | Demanda | Recuperada | Por M-5 | COP medio de M-5 | Electricidad de la recuperación | Electricidad del ACS | SPF del ACS | Puntos de recuperación no válidos (excluidos) |
 |---|---|---|---|---|---|---|---|---|
-| medio | 4254 kWh | 51.2 % | 2075 kWh | 3.55 | +14 kWh | 598 kWh | 7.11 | — |
-| calido | 4254 kWh | 29.5 % | 3000 kWh | 3.51 | +58 kWh | 912 kWh | 4.66 | calor 7 °C |
-| frio | 4254 kWh | 41.0 % | 2509 kWh | 3.52 | +65 kWh | 778 kWh | 5.47 | — |
-| Sevilla | 4254 kWh | 55.9 % | 1876 kWh | 3.53 | -4 kWh | 527 kWh | 8.07 | — |
-| Madrid | 4254 kWh | 61.9 % | 1621 kWh | 3.53 | +24 kWh | 484 kWh | 8.80 | — |
-| Burgos | 4254 kWh | 56.0 % | 1872 kWh | 3.52 | +59 kWh | 591 kWh | 7.20 | — |
+| medio | 4254 kWh | 58.0 % | 1788 kWh | 3.47 | -4 kWh | 512 kWh | 8.31 | frio 20 °C |
+| calido | 4254 kWh | 27.4 % | 3088 kWh | 3.52 | +42 kWh | 918 kWh | 4.63 | — |
+| frio | 4254 kWh | 24.7 % | 3204 kWh | 3.48 | +38 kWh | 959 kWh | 4.43 | — |
+| Sevilla | 4254 kWh | 61.4 % | 1642 kWh | 3.50 | -30 kWh | 440 kWh | 9.68 | frio 20 °C |
+| Madrid | 4254 kWh | 64.6 % | 1508 kWh | 3.43 | -4 kWh | 436 kWh | 9.76 | frio 20 °C |
+| Burgos | 4254 kWh | 58.1 % | 1782 kWh | 3.43 | +31 kWh | 550 kWh | 7.74 | frio 20 °C |
 
 
 ## desescarche
@@ -129,24 +131,24 @@ COP de los intervalos con aire ≤ 5 °C multiplicado por 0.9: pérdida de un ci
 
 | Aplicación | Clima | SCOP sin desescarche | SCOP con desescarche | Cambio |
 |---|---|---|---|---|
-| 35 °C | medio | 2.591 | 2.453 | -5.3 % |
-| 35 °C | calido | 3.529 | 3.489 | -1.1 % |
-| 35 °C | frio | 2.191 | 2.075 | -5.3 % |
-| 35 °C | Sevilla | 3.576 | 3.536 | -1.1 % |
-| 35 °C | Madrid | 3.132 | 2.972 | -5.1 % |
-| 35 °C | Burgos | 2.924 | 2.758 | -5.7 % |
-| 45 °C | medio | 1.875 | 1.826 | -2.6 % |
-| 45 °C | calido | 2.976 | 2.963 | -0.4 % |
-| 45 °C | frio | 1.541 | 1.507 | -2.2 % |
-| 45 °C | Sevilla | 3.032 | 3.019 | -0.4 % |
-| 45 °C | Madrid | 2.386 | 2.317 | -2.9 % |
-| 45 °C | Burgos | 1.996 | 1.947 | -2.4 % |
-| 55 °C | medio | 1.557 | 1.536 | -1.3 % |
-| 55 °C | calido | 2.104 | 2.104 | +0.0 % |
-| 55 °C | frio | 1.334 | 1.318 | -1.2 % |
-| 55 °C | Sevilla | 2.787 | 2.787 | +0.0 % |
-| 55 °C | Madrid | 2.095 | 2.052 | -2.1 % |
-| 55 °C | Burgos | 1.730 | 1.703 | -1.5 % |
+| 35 °C | medio | 2.725 | 2.563 | -6.0 % |
+| 35 °C | calido | 3.560 | 3.520 | -1.1 % |
+| 35 °C | frio | 2.201 | 2.085 | -5.3 % |
+| 35 °C | Sevilla | 3.606 | 3.566 | -1.1 % |
+| 35 °C | Madrid | 3.156 | 2.994 | -5.1 % |
+| 35 °C | Burgos | 2.944 | 2.777 | -5.7 % |
+| 45 °C | medio | 1.881 | 1.832 | -2.6 % |
+| 45 °C | calido | 2.997 | 2.985 | -0.4 % |
+| 45 °C | frio | 1.682 | 1.632 | -3.0 % |
+| 45 °C | Sevilla | 3.054 | 3.041 | -0.4 % |
+| 45 °C | Madrid | 2.576 | 2.483 | -3.6 % |
+| 45 °C | Burgos | 2.208 | 2.135 | -3.3 % |
+| 55 °C | medio | 1.561 | 1.541 | -1.3 % |
+| 55 °C | calido | 2.116 | 2.116 | +0.0 % |
+| 55 °C | frio | 1.336 | 1.321 | -1.2 % |
+| 55 °C | Sevilla | 2.812 | 2.812 | +0.0 % |
+| 55 °C | Madrid | 2.107 | 2.064 | -2.1 % |
+| 55 °C | Burgos | 1.736 | 1.710 | -1.5 % |
 
 
 ## sin_envolvente
@@ -155,24 +157,24 @@ Escenario del autor (20/10/2026): un compresor que, fuera de la envolvente del f
 
 | Aplicación | Clima | TOL base / sin envolvente | Pdesignh | SCOP base | SCOP sin envolvente | Diferencia | η_s,h | Calor del apoyo (base / sin env.) | SCOP a velocidad fija | Puntos fuera (descarga máx.) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 35 °C | medio | -3 / -10 °C | 10.77 kW | 2.591 | 2.867 | +10.6 % | 112 % | 10.4 / 4.1 % | 2.960 | 2 (178 °C) |
-| 35 °C | calido | 2 / 2 °C | 9.39 kW | 3.529 | 3.529 | +0.0 % | 138 % | 0.0 / 0.0 % | 3.384 | 0 (nan °C) |
-| 35 °C | frio | -6 / -22 °C | 12.22 kW | 2.191 | 2.556 | +16.6 % | 99 % | 18.7 / 6.9 % | 2.558 | 2 (274 °C) |
-| 35 °C | Sevilla | 3 / 3 °C | 9.73 kW | 3.576 | 3.576 | +0.0 % | 140 % | 1.7 / 1.7 % | 3.460 | 0 (nan °C) |
-| 35 °C | Madrid | -2 / -3 °C | 8.56 kW | 3.132 | 3.190 | +1.9 % | 125 % | 2.2 / 1.2 % | 3.143 | 1 (145 °C) |
-| 35 °C | Burgos | -2 / -4 °C | 9.04 kW | 2.924 | 3.065 | +4.8 % | 120 % | 4.7 / 2.1 % | 3.106 | 1 (149 °C) |
-| 45 °C | medio | 1 / -10 °C | 15.50 kW | 1.875 | 2.440 | +30.2 % | 95 % | 31.7 / 11.3 % | 2.513 | 2 (222 °C) |
-| 45 °C | calido | 5 / 2 °C | 12.96 kW | 2.976 | 3.156 | +6.1 % | 123 % | 5.8 / 2.8 % | 3.202 | 1 (159 °C) |
-| 45 °C | frio | -1 / -22 °C | 18.79 kW | 1.541 | 1.956 | +26.9 % | 75 % | 48.0 / 23.7 % | 2.138 | 2 (337 °C) |
-| 45 °C | Sevilla | 5 / 3 °C | 12.14 kW | 3.032 | 3.241 | +6.9 % | 127 % | 7.4 / 4.0 % | 3.265 | 1 (155 °C) |
-| 45 °C | Madrid | 2 / -3 °C | 12.63 kW | 2.386 | 2.919 | +22.3 % | 114 % | 16.4 / 4.2 % | 2.879 | 1 (180 °C) |
-| 45 °C | Burgos | 2 / -4 °C | 13.29 kW | 1.996 | 2.697 | +35.1 % | 105 % | 27.9 / 7.0 % | 2.672 | 1 (185 °C) |
-| 55 °C | medio | 3 / -10 °C | 19.05 kW | 1.557 | 2.204 | +41.6 % | 85 % | 47.9 / 16.8 % | 2.222 | 3 (264 °C) |
-| 55 °C | calido | 8 / 2 °C | 19.79 kW | 2.104 | 2.811 | +33.6 % | 109 % | 26.7 / 8.2 % | 2.817 | 2 (188 °C) |
-| 55 °C | frio | 1 / -22 °C | 22.71 kW | 1.334 | 1.868 | +40.1 % | 72 % | 63.3 / 27.1 % | 1.934 | 2 (379 °C) |
-| 55 °C | Sevilla | 6 / 3 °C | 13.80 kW | 2.787 | 3.130 | +12.3 % | 122 % | 11.3 / 5.1 % | 3.156 | 1 (183 °C) |
-| 55 °C | Madrid | 3 / -3 °C | 13.92 kW | 2.095 | 2.686 | +28.2 % | 104 % | 24.1 / 7.0 % | 2.697 | 2 (214 °C) |
-| 55 °C | Burgos | 3 / -4 °C | 14.66 kW | 1.730 | 2.443 | +41.3 % | 95 % | 38.6 / 11.0 % | 2.455 | 2 (220 °C) |
+| 35 °C | medio | -4 / -10 °C | 9.83 kW | 2.725 | 2.944 | +8.0 % | 115 % | 7.0 / 2.3 % | 2.980 | 2 (176 °C) |
+| 35 °C | calido | 2 / 2 °C | 9.41 kW | 3.560 | 3.560 | +0.0 % | 139 % | 0.0 / 0.0 % | 3.426 | 0 (nan °C) |
+| 35 °C | frio | -6 / -22 °C | 12.26 kW | 2.201 | 2.571 | +16.8 % | 100 % | 18.7 / 6.9 % | 2.577 | 2 (274 °C) |
+| 35 °C | Sevilla | 3 / 3 °C | 9.75 kW | 3.606 | 3.606 | +0.0 % | 141 % | 1.7 / 1.7 % | 3.500 | 0 (nan °C) |
+| 35 °C | Madrid | -2 / -3 °C | 8.58 kW | 3.156 | 3.215 | +1.9 % | 126 % | 2.2 / 1.2 % | 3.177 | 1 (143 °C) |
+| 35 °C | Burgos | -2 / -4 °C | 9.06 kW | 2.944 | 3.087 | +4.9 % | 120 % | 4.7 / 2.1 % | 3.138 | 1 (147 °C) |
+| 45 °C | medio | 1 / -10 °C | 15.54 kW | 1.881 | 2.457 | +30.6 % | 95 % | 31.7 / 11.2 % | 2.535 | 2 (209 °C) |
+| 45 °C | calido | 5 / 2 °C | 12.99 kW | 2.997 | 3.181 | +6.1 % | 124 % | 5.8 / 2.8 % | 3.238 | 1 (157 °C) |
+| 45 °C | frio | -2 / -22 °C | 17.05 kW | 1.682 | 2.057 | +22.3 % | 79 % | 39.2 / 19.5 % | 2.224 | 2 (337 °C) |
+| 45 °C | Sevilla | 5 / 3 °C | 12.16 kW | 3.054 | 3.266 | +7.0 % | 128 % | 7.4 / 4.0 % | 3.301 | 1 (153 °C) |
+| 45 °C | Madrid | 1 / -3 °C | 11.31 kW | 2.576 | 2.926 | +13.6 % | 114 % | 11.3 / 3.7 % | 2.932 | 1 (179 °C) |
+| 45 °C | Burgos | 1 / -4 °C | 11.92 kW | 2.208 | 2.721 | +23.2 % | 106 % | 20.1 / 6.1 % | 2.771 | 1 (184 °C) |
+| 55 °C | medio | 3 / -10 °C | 19.10 kW | 1.561 | 2.217 | +42.0 % | 86 % | 47.9 / 16.8 % | 2.237 | 3 (262 °C) |
+| 55 °C | calido | 8 / 2 °C | 19.84 kW | 2.116 | 2.836 | +34.0 % | 110 % | 26.7 / 8.3 % | 2.849 | 2 (186 °C) |
+| 55 °C | frio | 1 / -22 °C | 22.78 kW | 1.336 | 1.876 | +40.4 % | 72 % | 63.3 / 27.1 % | 1.944 | 2 (378 °C) |
+| 55 °C | Sevilla | 6 / 3 °C | 13.84 kW | 2.812 | 3.162 | +12.4 % | 123 % | 11.3 / 5.1 % | 3.200 | 1 (182 °C) |
+| 55 °C | Madrid | 3 / -3 °C | 13.96 kW | 2.107 | 2.708 | +28.5 % | 105 % | 24.1 / 7.1 % | 2.725 | 2 (212 °C) |
+| 55 °C | Burgos | 3 / -4 °C | 14.70 kW | 1.736 | 2.460 | +41.7 % | 95 % | 38.6 / 11.1 % | 2.476 | 2 (218 °C) |
 
 
 ## figuras

@@ -763,8 +763,10 @@ class TestDesrecalentador:
         assert r.converged
         # previa: 60 °C. Remedido el 29/09/2026: 61.8 °C (3.0 %), por el recorte
         # de frontera corregido; se amplía la tolerancia de esta cifra histórica.
-        assert rel(r.T_sec_out - 273.15, 60.0) < 0.035
-        assert rel(-r.Q_dot, 2630.0) < 0.10                # previa: 2.63 kW
+        # Corrección de la fricción de Martin del 03/12/2026: 63.1 °C (5.1 %) y 2.95 kW (+12 %).
+        # El desrecalentador transfiere más; la cifra histórica queda más lejos.
+        assert rel(r.T_sec_out - 273.15, 60.0) < 0.06
+        assert rel(-r.Q_dot, 2630.0) < 0.13                # previa: 2.63 kW
         assert T_out > 45.0                                 # no condensa
 
     def test_con_la_descarga_corregida_la_potencia_recuperada_cae(self):
@@ -798,7 +800,9 @@ class TestDesrecalentador:
         # 93/80 kg/h y las potencias de 2.53/2.14 a 2.72/2.32 kW, pero el
         # cociente no se mueve. La conclusión sobre H3 es robusta a la geometría.
         assert 0.10 < 1.0 - Q_corr / Q_cap < 0.20          # ≈15 %
-        assert 2350 < Q_corr < 2500                        # tabla: ~2320
+        # Corrección de la fricción de Martin del 03/12/2026: 102.9 / 88.3 kg/h y 2.99 / 2.56 kW;
+        # la caída (14 %) no se mueve.
+        assert 2500 < Q_corr < 2620                        # tabla: ~2320
 
     def test_el_criterio_de_no_condensar_sigue_cumpliendose(self):
         """§9.6.7 exige que el refrigerante no descienda de T_sat(T_c) dentro
@@ -813,7 +817,8 @@ class TestDesrecalentador:
         | §9.6.7, geometría original | 13.8 / 12.5 K |
         | hueco de canal de catálogo (18/09) | 9.2 / 8.5 K |
         | β identificado y película anclada (18/09) | 7.1 / 6.6 K |
-        | criterio de pared húmeda corregido (21/09) | **5.3 / 5.0 K** |
+        | criterio de pared húmeda corregido (21/09) | 5.3 / 5.0 K |
+        | fricción de Martin corregida (03/12/2026) | **2.8 / 2.7 K** |
 
         Cada paso hace el modelo más fiel y el margen más estrecho: el
         intercambiador transfiere más de lo que el capítulo suponía. Sigue
@@ -825,8 +830,8 @@ class TestDesrecalentador:
         """
         _, T_cap = self._resolver(140.4, 87.3)
         _, T_corr = self._resolver(125.5, 74.0)
-        assert T_cap - 45.0 > 4.0              # era > 10 K, luego 8, luego 5
-        assert T_corr - 45.0 > 4.0
+        assert T_cap - 45.0 > 2.0              # era > 10 K, luego 8, 5 y 2.8
+        assert T_corr - 45.0 > 2.0
         assert T_corr < T_cap
 
     def test_hay_pared_humeda_aunque_el_refrigerante_no_condense(self):
@@ -912,10 +917,13 @@ class TestSeleccionDelDesrecalentador:
         Re_viejo, a_viejo = self._alpha_nh3(g_viejo, beta_deg=60.0)
         Re_nuevo, a_nuevo = self._alpha_nh3(g, beta_deg=60.0)
 
-        assert rel(a_viejo, 1433.0) < 0.05          # el publicado
+        # Corrección de la fricción de Martin del 03/12/2026: con b = 1.06 mm sale 1643 (+15 % sobre
+        # el publicado) y con el paso de catálogo 1012. El publicado sigue más
+        # cerca del paso antiguo, pero la atribución ya no es al 2 %.
+        assert rel(a_viejo, 1433.0) < 0.16          # el publicado
         assert rel(Re_viejo, Re_nuevo) < 1e-9       # Re no depende de b
         assert rel(Re_nuevo, 5354.0) < 0.05         # el Re publicado sí sale
-        assert 800.0 < a_nuevo < 950.0              # el corregido
+        assert 950.0 < a_nuevo < 1100.0             # el corregido
 
     def test_el_desplome_del_96_por_ciento_es_del_74(self):
         """Los 61 W/(m²·K) del 27-30H no se obtienen con Martin.
@@ -979,15 +987,21 @@ class TestSeleccionDelDesrecalentador:
         r16 = marchar("desrecalentador_acs", 99.2)
         r27 = marchar("condensador_climatizacion", 139.5)
 
-        # Los dos alcanzan la consigna de ACS.
-        assert abs(r16.T_sec_out - 273.15 - 60.0) < 1.0
-        assert abs(r27.T_sec_out - 273.15 - 60.0) < 1.0
+        # Los dos alcanzan la consigna de ACS. Con la corrección de la fricción de Martin del 03/12/2026
+        # la superan (62.2 °C el 16-10H a estos caudales).
+        assert r16.T_sec_out - 273.15 > 59.0
+        assert r27.T_sec_out - 273.15 > 59.0
 
-        # El seleccionado sale en vapor; el descartado, bifásico.
-        assert r16.h_ref_out > sat["h_v"]
-        assert r27.h_ref_out < sat["h_v"]
+        # Antes del 03/12/2026: el seleccionado salía en vapor y el descartado
+        # condensaba un 8 %. HALLAZGO con la fricción de Martin corregida: en
+        # este punto histórico (40.3 kg/h, 140.4 °C) condensan los dos, el
+        # 16-10H un 0.6 % y el 27-30H un 11 %. La ordenación —y por tanto la
+        # selección— se mantiene; que el 16-10H trabaje en vapor, no.
+        x16 = (r16.h_ref_out - sat["h_l"]) / (sat["h_v"] - sat["h_l"])
         x27 = (r27.h_ref_out - sat["h_l"]) / (sat["h_v"] - sat["h_l"])
-        assert 0.85 < x27 < 0.97        # en torno al 8 % condensado
+        assert 0.985 < x16 < 1.0
+        assert 0.85 < x27 < 0.93        # en torno al 11 % condensado
+        assert x27 < x16
 
 
 # ---------------------------------------------------------------------------
@@ -1062,15 +1076,19 @@ class TestRetornoDelPrimarioACS:
         m_f, Q_f, margen_f, humeda_f = self._punto(
             RETORNO_ACS_K["verificacion"] - 273.15, T_imp)
 
-        # Punto de diseño: 35 -> 67 C.
-        assert rel(Q_d, 2371.0) < 0.05
-        assert 5.5 < margen_d < 7.5
+        # HALLAZGO del 03/12/2026, con la fricción de Martin corregida: el desrecalentador
+        # transfiere más y el margen se agota. Antes: 2371 W y 6.4 K en diseño,
+        # 2.3 K en el extremo frío. Ahora 2609 W y 0.35 K en diseño, y en el
+        # extremo frío el refrigerante CONDENSA dentro (margen nulo): el
+        # criterio del §9.6.7 deja de cumplirse. La lectura cualitativa —el
+        # criterio muerde en el extremo frío— se mantiene.
+        assert rel(Q_d, 2609.0) < 0.02
+        assert 0.0 < margen_d < 1.0
 
         # Extremo frío: más potencia y MENOS margen. Las dos a la vez.
         assert Q_f > Q_d
         assert margen_f < margen_d
-        assert 1.5 < margen_f < 3.5          # 2.3 K medidos: sigue cumpliendo
-        assert margen_f > 0.0, "el criterio del §9.6.7 dejaria de cumplirse"
+        assert margen_f == 0.0               # condensa dentro
         assert humeda_f > humeda_d           # y más pared húmeda
 
     def test_el_suelo_de_retorno_es_requisito_de_instalacion(self):
@@ -1084,8 +1102,11 @@ class TestRetornoDelPrimarioACS:
         _, Q_suelo, margen_suelo, _ = self._punto(
             RETORNO_ACS_K["suelo_instalacion"] - 273.15, T_imp)
         _, Q_diseno, _, _ = self._punto(RETORNO_ACS_K["diseno"] - 273.15, T_imp)
-        assert margen_suelo > 3.5                     # 4.3 K medidos
-        assert (Q_suelo - Q_diseno) / Q_diseno < 0.05  # cuesta poco
+        # HALLAZGO del 03/12/2026, con la fricción de Martin corregida: con el suelo de
+        # retorno el refrigerante YA condensa (margen nulo; antes 4.3 K). El
+        # suelo deja de proteger el criterio y cuesta un 7.6 % de potencia.
+        assert margen_suelo == 0.0
+        assert 0.05 < (Q_suelo - Q_diseno) / Q_diseno < 0.10
 
 
 # ---------------------------------------------------------------------------
@@ -1175,34 +1196,45 @@ class TestPuntoDeDisenoDelDesrecalentador:
         c, s = desrecalentador_en_sistema["M-1", 35]
         assert s.converged and s.valid, s.checks
         # Remedido el 29/09/2026: presion uniforme (M8, D12) y recorte de frontera corregido: antes 43.43 C, 123.0 C, 49.8 kg/h, 1851 W, 5.50 K.
-        assert abs(s.T_cond - 273.15 - 43.33) < 0.05
-        assert abs(s.m_dot * 3600 - 31.65) < 0.1
-        assert abs(s.T_dis - 273.15 - 122.39) < 0.1
-        assert abs(s.unknowns["m_acs"] * 3600 - 49.43) < 0.3
-        assert abs(s.Q_acs - 1836.6) < 10.0
+        # HALLAZGO del 03/12/2026, con la fricción de Martin corregida: antes 43.33 C,
+        # 31.65 kg/h, 122.39 C, 49.43 kg/h, 1837 W, 5.65 K y 8 % de pared húmeda.
+        # El margen cae a 0.50 K: el diseño queda al borde de la saturación.
+        assert abs(s.T_cond - 273.15 - 43.21) < 0.05
+        assert abs(s.m_dot * 3600 - 32.88) < 0.1
+        assert abs(s.T_dis - 273.15 - 119.50) < 0.1
+        assert abs(s.unknowns["m_acs"] * 3600 - 53.96) < 0.3
+        assert abs(s.Q_acs - 2005.0) < 10.0
         margen, x, humeda = _salida_desrecalentador(c, s)
-        assert abs(margen - 5.65) < 0.05
+        assert abs(margen - 0.50) < 0.05
         assert x > 1.0
-        assert abs(humeda - 0.08) < 0.03
+        assert abs(humeda - 0.25) < 0.03
 
-    def test_en_verano_el_criterio_se_cumple_en_el_extremo_frio(
+    def test_en_verano_con_retorno_frio_tambien_condensa(
             self, desrecalentador_en_sistema):
         """RS-17: la verificación se hace con retorno a 25 °C, no en diseño.
-        En verano se cumple con 1.2 K de margen y 1 968 W."""
+        Hasta el 03/12/2026 se cumplía con 1.3 K de margen y 1 955 W.
+
+        HALLAZGO del 03/12/2026, con la fricción de Martin corregida: con retorno a 25 °C
+        el refrigerante condensa dentro también en verano (título 0.968,
+        2 326 W). El criterio del §9.6.7 ya no se cumple en el extremo frío de
+        M-1. PENDIENTE DE DECISIÓN DEL AUTOR."""
         c, s = desrecalentador_en_sistema["M-1", 25]
         assert s.converged and s.valid
         margen, x, _ = _salida_desrecalentador(c, s)
         # Remedido el 29/09/2026: presion uniforme (M8, D12) y recorte de frontera corregido: antes 1.22 K y 1968 W.
-        assert abs(margen - 1.31) < 0.05
-        assert margen > 0.0
-        assert abs(s.Q_acs - 1955.3) < 10.0
+        assert margen == 0.0
+        assert abs(x - 0.968) < 0.003
+        assert abs(s.Q_acs - 2325.9) < 10.0
 
     def test_en_invierno_el_diseno_queda_en_la_saturacion(
             self, desrecalentador_en_sistema):
         """M-3, calefacción con ACS a 67 °C: condensación a 49.4 °C porque el
         agua de climatización va de 40 a 45 °C. El refrigerante sale del
         desrecalentador a 0.02 K de la saturación, con un tercio de la pared
-        húmeda: el criterio se cumple por los pelos."""
+        húmeda: el criterio se cumple por los pelos.
+
+        HALLAZGO del 03/12/2026, con la fricción de Martin corregida: el punto de diseño de
+        invierno ya condensa (título 0.967, 2 440 W)."""
         c, s = desrecalentador_en_sistema["M-3", 35]
         assert s.converged and s.valid, s.checks
         margen, x, humeda = _salida_desrecalentador(c, s)
@@ -1211,10 +1243,11 @@ class TestPuntoDeDisenoDelDesrecalentador:
         # Remedido el 01/10/2026: caudal de climatización único de 0.45 kg/s
         # (antes 0.35 en M-3). La condensación baja a 48.2 °C y el margen sube
         # a 1.06 K; el calor recuperado, a 2148 W.
-        assert 0.0 < margen < 1.5
-        assert abs(margen - 1.06) < 0.05
-        assert abs(s.Q_acs - 2147.7) < 15.0
-        assert humeda > 0.25
+        # Corregida la fricción de Martin (03/12/2026): condensa, título 0.967.
+        assert margen == 0.0
+        assert abs(x - 0.967) < 0.003
+        assert abs(s.Q_acs - 2439.9) < 15.0
+        assert humeda > 0.20
 
     def test_en_invierno_con_retorno_frio_condensa_dentro(
             self, desrecalentador_en_sistema):
@@ -1229,7 +1262,8 @@ class TestPuntoDeDisenoDelDesrecalentador:
         assert x < 1.0
         # Remedido el 29/09/2026: presion uniforme (M8, D12) y recorte de frontera corregido: título 0.9853 (antes 0.9926), condensa un 1.5 %.
         # Remedido el 01/10/2026, con el caudal único de 0.45 kg/s: título 0.9917, condensa un 0.8 %.
-        assert abs(x - 0.9917) < 0.002
+        # Corregida la fricción de Martin (03/12/2026): título 0.9425, condensa un 5.7 %.
+        assert abs(x - 0.9425) < 0.002
 
 
 class TestSeleccionEnElPuntoDeDiseno:
@@ -1265,14 +1299,19 @@ class TestSeleccionEnElPuntoDeDiseno:
     def test_el_16_10H_sale_en_vapor_y_el_27_30H_condensa(self):
         m16, Q16, x16, margen16 = self._resolver("desrecalentador_acs")
         m27, Q27, x27, _ = self._resolver("condensador_climatizacion")
-        assert abs(m16 - 49.6) < 0.5 and abs(Q16 - 1844.0) < 15.0
-        assert x16 > 1.0 and abs(margen16 - 5.7) < 0.1
-        assert abs(m27 - 64.7) < 0.5 and abs(Q27 - 2403.0) < 20.0
-        assert abs(x27 - 0.960) < 0.003          # condensa el 4 %
+        # HALLAZGO del 03/12/2026, con la fricción de Martin corregida: antes 49.6 kg/h,
+        # 1844 W y 5.7 K para el 16-10H y un 4 % condensado en el 27-30H. El
+        # 16-10H sale en vapor por solo 0.11 K; el 27-30H condensa un 6 %.
+        assert abs(m16 - 54.25) < 0.5 and abs(Q16 - 2016.0) < 15.0
+        assert x16 > 1.0 and abs(margen16 - 0.11) < 0.05
+        assert abs(m27 - 69.8) < 0.5 and abs(Q27 - 2594.0) < 20.0
+        assert abs(x27 - 0.940) < 0.003          # condensa el 6 %
 
     def test_la_variante_intermedia_queda_al_borde(self):
         _, Q, x, margen = self._resolver("condensador_climatizacion",
                                          n_plates=10)
-        assert x > 1.0 and abs(margen - 0.7) < 0.1
-        assert abs(Q - 1999.0) < 15.0
+        # Corregida la fricción de Martin (03/12/2026): ya condensa, un 2 %
+        # (antes 0.7 K de margen y 1999 W).
+        assert abs(x - 0.979) < 0.003 and margen == 0.0
+        assert abs(Q - 2218.6) < 15.0
 

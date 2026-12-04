@@ -1335,9 +1335,18 @@ class Circuit:
         chk["R3_pared_compresor"] = r3 / max(abs(comp.W_shaft), 1.0)
         chk["compresor_metodo_convergido"] = bool(comp.converged)
 
-        # Entropia por componente.
-        chk["entropia"] = self._entropy(st, sol, bc)
-        chk["entropia_minima"] = min(chk["entropia"].values())
+        # Entropia por componente. Si un estado del iterado cae fuera del
+        # dominio de las propiedades (agua por debajo de su punto de fusion en
+        # un iterado no fisico, 04/12/2026), la verificacion NO puede hacerse:
+        # se registra el motivo y la solucion queda no valida, en lugar de
+        # detener la campana o suponer un valor.
+        try:
+            chk["entropia"] = self._entropy(st, sol, bc)
+            chk["entropia_minima"] = min(chk["entropia"].values())
+        except ValueError as e:
+            chk["entropia"] = {}
+            chk["entropia_minima"] = float("nan")
+            chk["entropia_error"] = str(e)
 
         # Balance interno de cada intercambiador. En las placas lo calcula el
         # propio componente contra los estados extremos de ambos fluidos; en la

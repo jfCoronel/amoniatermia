@@ -174,7 +174,10 @@ def test_el_tabular_ya_no_pone_un_suelo_al_residuo():
     r_h = c_h.solve("M-2", bc, SP).max_residual
     r_t = c_t.solve("M-2", bc, SP).max_residual
     assert r_h < 1e-9 and r_t < 1e-9       # los dos, lejos de la tolerancia
-    assert r_t < 10.0 * r_h                # y el tabular sin suelo propio
+    # Remedido el 03/12/2026 con la fricción de Martin corregida: 1.8e-11 y
+    # 2.0e-10, un factor 11. Sigue sin haber el suelo de dos órdenes que
+    # declara el capítulo, y los dos quedan muy por debajo de la tolerancia.
+    assert r_t < 30.0 * r_h                # y el tabular sin suelo propio
 
 
 # ---------------------------------------------------------------------------
@@ -324,3 +327,23 @@ def test_correr_con_otro_fluido_no_es_todavia_comparable():
     doc = C.build_circuit.__doc__
     assert "SIN reidentificar" in doc
     assert "cilindrada" in doc and "tabla 6.6" in doc
+
+
+def test_si_la_entropia_no_puede_evaluarse_el_punto_es_no_valido(monkeypatch):
+    """04/12/2026: en la campaña de calefacción sin envolvente del cap. 12 un
+    iterado no físico dejó el agua por debajo de su punto de fusión, y la
+    verificación de entropía detenía la campaña con un ValueError de CoolProp.
+    La verificación que no puede hacerse marca el punto como NO VÁLIDO y deja el
+    motivo; no se suple con un valor."""
+    from amoniatermia.circuit import Circuit
+
+    def falla(self, st, sol, bc):
+        raise ValueError("For now, we don't support T [273.01 K] below Tmelt(p)")
+
+    monkeypatch.setattr(Circuit, "_entropy", falla)
+    c, _ = C.build_circuit(n_segments=20, n_cells=4)
+    s = c.solve("M-2", _bc(35.0), SP)
+    assert s.converged
+    assert not s.valid
+    assert "Tmelt" in s.checks["entropia_error"]
+    assert s.checks["entropia"] == {}

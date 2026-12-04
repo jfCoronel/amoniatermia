@@ -563,7 +563,11 @@ def test_el_contraste_de_area_ya_no_discrimina_entre_convenios():
         f.update_PT(P, 140.4 + 273.15)
         return -hx.solve(P, f.h, 40.3 / 3600, 35 + 273.15, 90.6 / 3600).Q_dot
 
-    assert abs(Q("developed") - 2630.0) / 2630.0 < 0.10
+    # Remedido el 03/12/2026 al corregir la fricción de Martin: +12.3 % el
+    # desarrollado y +8.1 % el proyectado. El proyectado queda ahora algo más
+    # cerca de la cifra histórica, pero ninguno se separa lo bastante para
+    # discriminar; el argumento de coherencia interna sigue siendo el único.
+    assert abs(Q("developed") - 2630.0) / 2630.0 < 0.13
     assert abs(Q("projected") - 2630.0) / 2630.0 < 0.10      # antes: > 0.08
     assert Q("developed") > Q("projected")                   # el orden si se mantiene
 
@@ -670,8 +674,10 @@ def test_la_malla_gruesa_ya_sirve():
         P = f.Psat(50 + 273.15)
         f.update_PT(P, 70 + 273.15)
         Qs[n] = hx.solve(P, f.h, 40.3 / 3600, 40 + 273.15, 1830.0 / 3600).Q_dot
-    assert abs(Qs[10] / Qs[320] - 1.0) < 5e-3
-    assert abs(Qs[20] / Qs[320] - 1.0) < 2e-3
+    # 0.52 % y 0.27 % desde la corrección de Martin del 03/12/2026 (antes por
+    # debajo del 0.5 % y del 0.2 %).
+    assert abs(Qs[10] / Qs[320] - 1.0) < 6e-3
+    assert abs(Qs[20] / Qs[320] - 1.0) < 3e-3
 
 
 def test_el_perfil_recorre_los_nudos_de_la_discretizacion(hx):

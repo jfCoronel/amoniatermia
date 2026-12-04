@@ -290,9 +290,11 @@ def test_en_verano_el_ACS_tiene_energia_pero_no_exergia(m3):
     # Remedido el 29/09/2026: presion uniforme (M8, D12) y recorte de frontera corregido: con 8 volúmenes el desrecalentador condensa, y el
     # volumen que seguía al recorte en h_v se marchaba como vapor. Ahora 2445 W,
     # -5.4 W y un 25.6 % (antes 2291 W, -5.0 W, 24.0 %).
-    assert abs(e.Q_acs - 2445.3) < 15.0
-    assert abs(x.Ex_productos["acs"] - (-5.38)) < 0.5
-    assert abs(e.COP_global / e.EER - 1.0 - 0.256) < 0.003
+    # Remedido el 03/12/2026 al corregir la fricción de Martin: 3090 W, -6.8 W
+    # y un 31.1 % (antes 2445 W, -5.4 W y 25.6 %).
+    assert abs(e.Q_acs - 3089.8) < 15.0
+    assert abs(x.Ex_productos["acs"] - (-6.80)) < 0.5
+    assert abs(e.COP_global / e.EER - 1.0 - 0.311) < 0.003
 
 
 def test_en_invierno_el_mismo_ACS_si_tiene_exergia(m4):
@@ -314,7 +316,8 @@ def test_en_invierno_el_mismo_ACS_si_tiene_exergia(m4):
     # docs/cifras_capitulo_9.md: +263.7 W; la v30 publica +252 W).
     # Remedido el 29/09/2026: presion uniforme (M8, D12) y recorte de frontera corregido: 277.8 W (antes 258.6 W).
     # Remedido el 01/10/2026 con el caudal único de 0.45 kg/s (antes 0.35): 267.1 W.
-    assert abs(x.Ex_productos["acs"] - 267.1) < 3.0
+    # Remedido el 03/12/2026 al corregir la fricción de Martin: 333.2 W.
+    assert abs(x.Ex_productos["acs"] - 333.2) < 3.0
 
 
 # ---------------------------------------------------------------------------
