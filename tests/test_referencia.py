@@ -1217,7 +1217,9 @@ class TestPuntoDeDisenoDelDesrecalentador:
         HALLAZGO del 03/12/2026, con la fricción de Martin corregida: con retorno a 25 °C
         el refrigerante condensa dentro también en verano (título 0.968,
         2 326 W). El criterio del §9.6.7 ya no se cumple en el extremo frío de
-        M-1. PENDIENTE DE DECISIÓN DEL AUTOR."""
+        M-1. DECISIÓN DEL AUTOR (04/12/2026): se acepta la condensación parcial
+        también en verano; el margen pasa a ser informativo y no hace inadmisible
+        el punto (envelope.evaluate)."""
         c, s = desrecalentador_en_sistema["M-1", 25]
         assert s.converged and s.valid
         margen, x, _ = _salida_desrecalentador(c, s)
@@ -1234,7 +1236,8 @@ class TestPuntoDeDisenoDelDesrecalentador:
         húmeda: el criterio se cumple por los pelos.
 
         HALLAZGO del 03/12/2026, con la fricción de Martin corregida: el punto de diseño de
-        invierno ya condensa (título 0.967, 2 440 W)."""
+        invierno ya condensa (título 0.967, 2 440 W). Se acepta (decisión del
+        autor, 04/12/2026)."""
         c, s = desrecalentador_en_sistema["M-3", 35]
         assert s.converged and s.valid, s.checks
         margen, x, humeda = _salida_desrecalentador(c, s)
@@ -1264,6 +1267,18 @@ class TestPuntoDeDisenoDelDesrecalentador:
         # Remedido el 01/10/2026, con el caudal único de 0.45 kg/s: título 0.9917, condensa un 0.8 %.
         # Corregida la fricción de Martin (03/12/2026): título 0.9425, condensa un 5.7 %.
         assert abs(x - 0.9425) < 0.002
+
+
+def test_el_margen_de_no_condensacion_es_informativo(desrecalentador_en_sistema):
+    """Decisión del autor (04/12/2026): RS-17 se calcula y se publica, pero ya no
+    decide la admisibilidad. En M-1 con retorno a 25 °C el desrecalentador condensa
+    y el punto sigue siendo admisible."""
+    c, s = desrecalentador_en_sistema["M-1", 25]
+    lim = s.envelope["limites"]["margen_no_condensacion"]
+    assert lim["estado"] == "informativo"
+    assert lim["cumpliria"] is False
+    assert "margen_no_condensacion" not in s.envelope["incumple"]
+    assert s.admissible
 
 
 class TestSeleccionEnElPuntoDeDiseno:

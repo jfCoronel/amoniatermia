@@ -57,3 +57,23 @@ verano, como ya se aceptó en invierno (decisión del 25/09/2026), o revisar el 
 
 Las pruebas que fijaban las cifras anteriores conservan el valor antiguo en un comentario con
 fecha y motivo.
+
+## Decisión del autor del 04/12/2026: condensación parcial en el desrecalentador
+
+Se acepta la condensación parcial en el desrecalentador también en verano, como ya se aceptó en
+invierno el 25/09/2026. En `envelope.evaluate`, el margen de no condensación (RS-17, §9.6.7) se
+sigue calculando y publicando, pero su estado pasa a ser `informativo`: no hace inadmisible el
+punto. El campo `cumpliria` dice si se respetaría. Prueba:
+`test_el_margen_de_no_condensacion_es_informativo`.
+
+Consecuencias:
+- Algunos puntos de M-1 y M-3 que antes eran no admisibles solo por este criterio pasan a ser
+  admisibles. Las hojas de los capítulos 11 y 12 deben regenerarse (`notebooks/06`, `07`).
+- La métrica de H3 sobre RS-17 pasa a ser descriptiva; hay que decirlo en la tesis.
+
+## Discrepancia: los 9.28 kW del catálogo
+
+CLAUDE.md compara los 9.49 kW del equilibrio de M-2 con los «9.28 kW del catálogo». Esos 9.28 kW
+se interpolaron a 46.8 °C de condensación (revisión antigua). El equilibrio actual condensa a
+44.88 °C, y el catálogo a 2/45 °C da 9.46 kW, unos 9.47 kW interpolados: la diferencia es del
+0.2 %, no del 3 %.

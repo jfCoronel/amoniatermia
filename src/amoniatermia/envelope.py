@@ -13,6 +13,9 @@ formalidad:
 - `sin_dato`: el limite no existe en los datos. Se dice, no se supone: un punto
   con un limite `sin_dato` no puede declararse dentro de la envolvente, solo
   «dentro de lo comprobable».
+- `informativo`: la magnitud se calcula y se publica, pero no decide la
+  admisibilidad. Es el caso del margen de no condensacion del desrecalentador
+  (RS-17), desde la decision del autor del 04/12/2026.
 
 Ademas se marca si el punto cae fuera del dominio del modelo de compresor. No es
 un limite fisico sino de SOPORTE del modelo. Con los polinomios de UNE-EN 12900
@@ -134,7 +137,11 @@ def evaluate(circuit, sol) -> dict:
 
     # RS-17: el refrigerante no baja de saturacion dentro del desrecalentador
     # en los modos que lo dedican al ACS. Es criterio de dimensionado (§9.6.7)
-    # y metrica de H3.
+    # y metrica de H3. Decision del autor (04/12/2026, docs/DECISIONES_2026_12_03.md):
+    # con la friccion de Martin corregida el desrecalentador trabaja en la frontera
+    # de saturacion y se acepta la condensacion parcial, como ya se acepto en
+    # invierno el 25/09/2026. El margen se sigue calculando y publicando, pero es
+    # `informativo`: no hace inadmisible el punto. `cumpliria` dice si lo respeta.
     from .circuit import ACS
     spec = circuit.spec(sol.mode)
     if spec.secondary.get(ACS) == "acs" and ACS in sol.components:
@@ -147,8 +154,8 @@ def evaluate(circuit, sol) -> dict:
         else:
             margen = (r.h_ref_out - sat["h_v"]) / sat["cp_v"]   # prolongado
         limites["margen_no_condensacion"] = {
-            "valor": margen, "limite": 0.0, "unidad": "K",
-            "estado": _estado(margen, 0.0, mayor_es_peor=False)}
+            "valor": margen, "limite": 0.0, "unidad": "K", "estado": "informativo",
+            "cumpliria": _estado(margen, 0.0, mayor_es_peor=False) == "cumple"}
 
     dom = dominio_compresor(circuit)
     if dom["modelo"] == "en12900":
@@ -168,6 +175,7 @@ def evaluate(circuit, sol) -> dict:
         "limites": limites,
         "incumple": [k for k, v in limites.items() if v["estado"] == "incumple"],
         "sin_dato": [k for k, v in limites.items() if v["estado"] == "sin_dato"],
+        "informativo": [k for k, v in limites.items() if v["estado"] == "informativo"],
         "dentro_de_lo_comprobable": "incumple" not in estados,
         "completa": "sin_dato" not in estados,
         "fuera_del_dominio_del_compresor": fuera,
