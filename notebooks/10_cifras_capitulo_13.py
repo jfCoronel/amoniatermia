@@ -34,7 +34,10 @@ NOMBRE = {"Ammonia": "R-717", "Propane": "R-290", "R32": "R-32"}
 OTROS = ("Propane", "R32")
 MODOS = ("M-1", "M-2", "M-3", "M-4", "M-5")
 APLICACIONES = (35, 45, 55)
-Q_OBJETIVO_W = 10308.0      # R-717 en A35/W12-7 (cap. 12, condicion A del SEER)
+# R-717 en A35/W12-7 (cap. 12, condicion A del SEER), leida del resultado del cap. 12. Hasta el
+# 04/12/2026 era una constante (10308 W) que se quedo desfasada: 10340 W tras el compresor por
+# polinomios (15/10) y 10664 W tras la correccion de Martin (03/12).
+Q_OBJETIVO_W = float(json.loads(Path("results/cap12/frio.json").read_text(encoding="utf-8"))["Pdesignc"])
 KC = 273.15
 
 
@@ -58,11 +61,20 @@ def _leer(nombre):
     return json.loads((RES / f"{nombre}.json").read_text(encoding="utf-8"))
 
 
+_CACHE = {}
+
+
 def _calculado(nombre, funcion):
+    """Cada resultado se calcula una sola vez por ejecucion (04/12/2026: antes `estacional()` se
+    recalculaba en cada llamada sin --reutilizar, y la hoja tardaba dias)."""
+    if nombre in _CACHE:
+        return _CACHE[nombre]
     if REUTILIZAR and (RES / f"{nombre}.json").exists():
-        return _leer(nombre)
-    d = funcion()
-    _guardar(nombre, d)
+        d = _leer(nombre)
+    else:
+        d = funcion()
+        _guardar(nombre, d)
+    _CACHE[nombre] = d
     return d
 
 

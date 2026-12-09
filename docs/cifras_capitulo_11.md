@@ -2,9 +2,9 @@
 
 Generado por `notebooks/06_cifras_capitulo_11.py`. **No editar a mano**: se vuelve a ejecutar cuando el modelo cambia.
 
-- Revisión del código: `d0f7b5fe6987d18655fe5c2aea752ed3741bdd0a`
+- Revisión del código: `167295e4181f2e7a47cbedf102fd1dec5615fe26`
 - CoolProp 8.0.0
-- Generado: 2026-12-03 13:32
+- Generado: 2026-12-04 12:41
 - Secciones: factorial, diseno, h4, recalentamiento, h3, h6, modos, exergia, admisibilidad, figuras
 
 ## factorial
@@ -23,9 +23,9 @@ Niveles (decisión del autor, 30/09/2026). Caudales de agua y consignas de ACS d
 
 | Modo | Nudos | Convergidos | Válidos | Admisibles | Indicador (válidos) |
 |---|---|---|---|---|---|
-| M-1 | 135 | 131 | 131 | 105 | 2.37 – 4.20 |
+| M-1 | 135 | 131 | 131 | 128 | 2.37 – 4.20 |
 | M-2 | 135 | 135 | 135 | 128 | 2.34 – 4.37 |
-| M-3 | 135 | 135 | 135 | 27 | 1.06 – 3.40 |
+| M-3 | 135 | 135 | 135 | 60 | 1.06 – 3.40 |
 | M-4 | 135 | 134 | 134 | 60 | 1.78 – 4.01 |
 | M-5 | 54 | 54 | 54 | 24 | 1.98 – 5.02 |
 
@@ -259,9 +259,9 @@ Nudos válidos que no son admisibles, por causa (un nudo puede incumplir más de
 
 | Modo | Válidos | Admisibles | Fuera de la zona sin límites | Descarga > 140 °C | Presión alta | Descarga máxima | p_k máxima |
 |---|---|---|---|---|---|---|---|
-| M-1 | 131 | 105 | 0 | 3 | 0 | 143.5 °C | 19.8 bar |
+| M-1 | 131 | 128 | 0 | 3 | 0 | 143.5 °C | 19.8 bar |
 | M-2 | 135 | 128 | 1 | 7 | 0 | 148.2 °C | 21.6 bar |
-| M-3 | 135 | 27 | 70 | 75 | 0 | 248.0 °C | 20.1 bar |
+| M-3 | 135 | 60 | 70 | 75 | 0 | 248.0 °C | 20.1 bar |
 | M-4 | 134 | 60 | 69 | 74 | 0 | 248.0 °C | 20.1 bar |
 | M-5 | 54 | 24 | 27 | 21 | 0 | 207.7 °C | 21.2 bar |
 
@@ -271,9 +271,9 @@ Con los polinomios de UNE-EN 12900 (15/10/2026) el dominio del compresor es la z
 
 | Modo | Dentro del dominio | Fuera del dominio | Admisibles (dentro) | Admisibles fuera del dominio |
 |---|---|---|---|---|
-| M-1 | 131 | 0 | 105 | 0 |
+| M-1 | 131 | 0 | 128 | 0 |
 | M-2 | 135 | 0 | 128 | 0 |
-| M-3 | 86 | 49 | 27 | 0 |
+| M-3 | 86 | 49 | 60 | 0 |
 | M-4 | 87 | 47 | 60 | 0 |
 | M-5 | 36 | 18 | 24 | 0 |
 
@@ -293,9 +293,9 @@ Con los polinomios de UNE-EN 12900 (15/10/2026) el dominio del compresor es la z
 | M-1 | 35 °C | 10 °C | sin_limites | 124.4 °C | 2.69 | sí |
 | M-1 | 35 °C | 12 °C | sin_limites | 120.8 °C | 2.82 | sí |
 | M-1 | 35 °C | 15 °C | sin_limites | 116.2 °C | 3.02 | sí |
-| M-1 | 40 °C | 10 °C | sin_limites | 137.5 °C | 2.43 | no |
-| M-1 | 40 °C | 12 °C | sin_limites | 133.6 °C | 2.55 | no |
-| M-1 | 40 °C | 15 °C | sin_limites | 128.4 °C | 2.72 | no |
+| M-1 | 40 °C | 10 °C | sin_limites | 137.5 °C | 2.43 | sí |
+| M-1 | 40 °C | 12 °C | sin_limites | 133.6 °C | 2.55 | sí |
+| M-1 | 40 °C | 15 °C | sin_limites | 128.4 °C | 2.72 | sí |
 | M-2 | 20 °C | 10 °C | sin_limites | 86.8 °C | 3.84 | sí |
 | M-2 | 20 °C | 12 °C | sin_limites | 84.4 °C | 4.04 | sí |
 | M-2 | 20 °C | 15 °C | sin_limites | 81.2 °C | 4.35 | sí |
@@ -321,11 +321,11 @@ Con los polinomios de UNE-EN 12900 (15/10/2026) el dominio del compresor es la z
 | M-3 | 2 °C | 35 °C | sin_limites | 140.9 °C | 2.28 | no |
 | M-3 | 2 °C | 40 °C | refrigeracion_suplementaria | 155.8 °C | 1.99 | no |
 | M-3 | 7 °C | 30 °C | sin_limites | 116.0 °C | 2.92 | sí |
-| M-3 | 7 °C | 35 °C | sin_limites | 128.2 °C | 2.62 | no |
+| M-3 | 7 °C | 35 °C | sin_limites | 128.2 °C | 2.62 | sí |
 | M-3 | 7 °C | 40 °C | sin_limites | 141.6 °C | 2.30 | no |
 | M-3 | 12 °C | 30 °C | sin_limites | 107.3 °C | 3.33 | sí |
-| M-3 | 12 °C | 35 °C | sin_limites | 118.4 °C | 2.98 | no |
-| M-3 | 12 °C | 40 °C | sin_limites | 130.5 °C | 2.62 | no |
+| M-3 | 12 °C | 35 °C | sin_limites | 118.4 °C | 2.98 | sí |
+| M-3 | 12 °C | 40 °C | sin_limites | 130.5 °C | 2.62 | sí |
 | M-4 | -10 °C | 30 °C | fuera | 167.7 °C | 2.24 | no |
 | M-4 | -10 °C | 35 °C | fuera | 188.5 °C | 2.08 | no |
 | M-4 | -10 °C | 40 °C | fuera | 210.3 °C | 1.97 | no |

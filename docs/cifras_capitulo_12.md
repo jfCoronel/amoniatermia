@@ -2,9 +2,9 @@
 
 Generado por `notebooks/07_cifras_capitulo_12.py`. **No editar a mano**: se vuelve a ejecutar cuando el modelo cambia.
 
-- Revisión del código: `cb5e85ee82d388a5b0fb048316681caba2ac83e0-dirty`
+- Revisión del código: `167295e4181f2e7a47cbedf102fd1dec5615fe26-dirty`
 - CoolProp 8.0.0
-- Generado: 2026-12-04 08:20
+- Generado: 2026-12-04 16:21
 - Secciones: climas, frio, calor, variante, acs, desescarche, sin_envolvente, figuras
 
 > **Aviso**: árbol de trabajo con cambios sin confirmar; estas cifras no son reproducibles tal cual (§6.12).
@@ -118,7 +118,7 @@ Perfil L (Qref = 11.655 kWh/día, UNE-EN 16147), demanda repartida por igual en 
 | Clima | Demanda | Recuperada | Por M-5 | COP medio de M-5 | Electricidad de la recuperación | Electricidad del ACS | SPF del ACS | Puntos de recuperación no válidos (excluidos) |
 |---|---|---|---|---|---|---|---|---|
 | medio | 4254 kWh | 58.0 % | 1788 kWh | 3.47 | -4 kWh | 512 kWh | 8.31 | frio 20 °C |
-| calido | 4254 kWh | 27.4 % | 3088 kWh | 3.52 | +42 kWh | 918 kWh | 4.63 | — |
+| calido | 4254 kWh | 30.1 % | 2972 kWh | 3.52 | +43 kWh | 886 kWh | 4.80 | — |
 | frio | 4254 kWh | 24.7 % | 3204 kWh | 3.48 | +38 kWh | 959 kWh | 4.43 | — |
 | Sevilla | 4254 kWh | 61.4 % | 1642 kWh | 3.50 | -30 kWh | 440 kWh | 9.68 | frio 20 °C |
 | Madrid | 4254 kWh | 64.6 % | 1508 kWh | 3.43 | -4 kWh | 436 kWh | 9.76 | frio 20 °C |

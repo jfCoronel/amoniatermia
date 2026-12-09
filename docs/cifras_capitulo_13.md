@@ -2,20 +2,22 @@
 
 Generado por `notebooks/10_cifras_capitulo_13.py`. **No editar a mano**: se vuelve a ejecutar cuando el modelo cambia.
 
-- Revisión del código: `2815f4bf5cfddc6df82109063b57f70474093818`
+- Revisión del código: `167295e4181f2e7a47cbedf102fd1dec5615fe26-dirty`
 - CoolProp 8.0.0
-- Generado: 2026-10-20 15:27
+- Generado: 2026-12-04 15:14
 - Secciones: igualacion, diseno, estacional, h5, tewi, lccp, no_validos, sin_envolvente, figuras
+
+> **Aviso**: árbol de trabajo con cambios sin confirmar; estas cifras no son reproducibles tal cual (§6.12).
 
 ## igualacion
 
-Cilindrada escalada hasta igualar la potencia frigorífica del R-717 en A35/W12-7 (10308 W, cap. 12), con sustitución declarada sobre el volumen barrido.
+Cilindrada escalada hasta igualar la potencia frigorífica del R-717 en A35/W12-7 (10664 W, cap. 12), con sustitución declarada sobre el volumen barrido.
 
 | Fluido | Compresor | Factor de cilindrada | Potencia en A35/W12-7 |
 |---|---|---|---|
-| R-717 | compresor_bock_f2 | 1.0000 | 10308 W |
-| R-290 | compresor_r290 | 1.0774 | 10305 W |
-| R-32 | compresor_r32 | 0.9388 | 10307 W |
+| R-717 | compresor_bock_f2 | 1.0000 | 10664 W |
+| R-290 | compresor_r290 | 1.0885 | 10663 W |
+| R-32 | compresor_r32 | 0.9493 | 10663 W |
 
 
 ## diseno
@@ -24,21 +26,21 @@ Puntos de diseño del capítulo 11 (recalentamiento 5 K, subenfriamiento 2 K). I
 
 | Fluido | Modo | Q útil | Q ACS | W eléctrica | Indicador | Tk | Descarga | pk | Carga | Admisible | Residuo |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| R-717 | M-1 | 9475 W | 1869 W | 3484 W | 2.720 | 43.3 °C | 124.0 °C | 17.0 bar | 490 g | sí | 2.6e-11 |
-| R-717 | M-2 | 10201 W | 0 W | 3665 W | 2.783 | 45.7 °C | 124.1 °C | 18.2 bar | 413 g | sí | 1.6e-11 |
-| R-717 | M-3 | 8626 W | 2194 W | 3669 W | 2.351 | 48.1 °C | 143.6 °C | 19.4 bar | 329 g | no: temperatura_descarga, diagrama_aplicacion | 6.9e-11 |
-| R-717 | M-4 | 10823 W | 0 W | 3665 W | 2.953 | 48.0 °C | 143.3 °C | 19.3 bar | 333 g | no: temperatura_descarga, diagrama_aplicacion | 1.8e-10 |
-| R-717 | M-5 | 0 W | 19946 W | 4376 W | 4.558 | 52.4 °C | 106.4 °C | 21.6 bar | 298 g | no: diagrama_aplicacion | 2.2e-10 |
-| R-290 | M-1 | 9542 W | 973 W | 4116 W | 2.318 | 47.8 °C | 71.0 °C | 16.3 bar | 627 g | sí | 2.8e-11 |
-| R-290 | M-2 | 10199 W | 0 W | 4289 W | 2.378 | 49.4 °C | 72.0 °C | 16.9 bar | 606 g | sí | 3.0e-11 |
-| R-290 | M-3 | 9884 W | 1824 W | 4498 W | 2.197 | 55.7 °C | 82.2 °C | 19.4 bar | 285 g | sí | 5.3e-11 |
-| R-290 | M-4 | 11769 W | 0 W | 4454 W | 2.642 | 54.9 °C | 81.1 °C | 19.0 bar | 292 g | sí | 6.6e-11 |
-| R-290 | M-5 | 0 W | 19123 W | 5796 W | 3.299 | 62.7 °C | 82.5 °C | 22.4 bar | 319 g | no: diagrama_aplicacion | 2.7e-10 |
-| R-32 | M-1 | 9613 W | 2488 W | 3621 W | 2.655 | 45.0 °C | 99.3 °C | 27.9 bar | 1273 g | sí | 4.5e-11 |
-| R-32 | M-2 | 10207 W | 0 W | 3785 W | 2.697 | 47.2 °C | 99.9 °C | 29.4 bar | 1163 g | sí | 4.6e-10 |
-| R-32 | M-3 | 8527 W | 3249 W | 4045 W | 2.108 | 51.3 °C | 113.8 °C | 32.3 bar | 614 g | sí | 5.2e-11 |
-| R-32 | M-4 | 11798 W | 0 W | 3997 W | 2.952 | 50.6 °C | 112.5 °C | 31.9 bar | 632 g | sí | 1.1e-10 |
-| R-32 | M-5 | 0 W | 18378 W | 4375 W | 4.200 | 53.3 °C | 92.1 °C | 33.9 bar | 707 g | no: diagrama_aplicacion | 9.4e-11 |
+| R-717 | M-1 | 9866 W | 2036 W | 3500 W | 2.819 | 43.2 °C | 120.8 °C | 17.0 bar | 508 g | sí | 6.8e-12 |
+| R-717 | M-2 | 10478 W | 0 W | 3697 W | 2.834 | 46.0 °C | 122.9 °C | 18.3 bar | 419 g | sí | 1.1e-10 |
+| R-717 | M-3 | 8354 W | 2487 W | 3638 W | 2.296 | 47.4 °C | 141.6 °C | 19.0 bar | 344 g | no: temperatura_descarga | 4.7e-11 |
+| R-717 | M-4 | 10841 W | 0 W | 3638 W | 2.980 | 47.4 °C | 141.5 °C | 19.0 bar | 345 g | no: temperatura_descarga | 8.4e-11 |
+| R-717 | M-5 | 0 W | 19978 W | 4222 W | 4.732 | 50.6 °C | 102.3 °C | 20.6 bar | 296 g | no: diagrama_aplicacion | 1.4e-10 |
+| R-290 | M-1 | 9957 W | 1280 W | 4188 W | 2.378 | 47.9 °C | 70.7 °C | 16.4 bar | 640 g | sí | 5.5e-12 |
+| R-290 | M-2 | 10515 W | 0 W | 4370 W | 2.406 | 49.7 °C | 72.2 °C | 17.0 bar | 609 g | sí | 5.1e-11 |
+| R-290 | M-3 | 9589 W | 2172 W | 4592 W | 2.088 | 56.7 °C | 83.5 °C | 19.8 bar | 294 g | no válido | 4.0e-05 |
+| R-290 | M-4 | 11741 W | 0 W | 4604 W | 2.550 | 56.9 °C | 83.8 °C | 19.9 bar | 292 g | sí | 4.5e-11 |
+| R-290 | M-5 | 0 W | 18941 W | 6146 W | 3.082 | 65.8 °C | 86.2 °C | 23.8 bar | 319 g | no válido | 5.8e-06 |
+| R-32 | M-1 | 10036 W | 2846 W | 3659 W | 2.743 | 45.0 °C | 97.8 °C | 27.9 bar | 1311 g | sí | 1.6e-10 |
+| R-32 | M-2 | 10526 W | 0 W | 3846 W | 2.737 | 47.5 °C | 99.4 °C | 29.7 bar | 1172 g | sí | 1.4e-10 |
+| R-32 | M-3 | 8339 W | 3561 W | 4064 W | 2.052 | 51.0 °C | 113.4 °C | 32.2 bar | 641 g | sí | 6.0e-11 |
+| R-32 | M-4 | 11906 W | 0 W | 4053 W | 2.938 | 50.9 °C | 113.1 °C | 32.1 bar | 645 g | sí | 4.6e-11 |
+| R-32 | M-5 | 0 W | 18621 W | 4351 W | 4.280 | 52.6 °C | 91.1 °C | 33.3 bar | 716 g | no: diagrama_aplicacion | 3.4e-11 |
 
 
 ## estacional
@@ -47,33 +49,33 @@ H5 a VELOCIDAD FIJA para los tres fluidos (decisión V4 del 15/10/2026): el comp
 
 | Aplicación | Clima | SCOP R-717 | SCOP R-290 | SCOP R-32 | SCOP R-717, velocidad variable |
 |---|---|---|---|---|---|
-| 35 °C | medio | 2.574 (TOL -3 °C, apoyo 10 %) | 2.864 (TOL -10 °C, apoyo 1 %) | 3.166 (TOL -10 °C, apoyo 1 %) | 2.591 |
-| 35 °C | calido | 3.384 (TOL 2 °C, apoyo 0 %) | 2.930 (TOL 2 °C, apoyo 0 %) | 3.372 (TOL 2 °C, apoyo 0 %) | 3.529 |
-| 35 °C | frio | 2.186 (TOL -6 °C, apoyo 19 %) | 2.662 (TOL -22 °C, apoyo 4 %) | 2.837 (TOL -19 °C, apoyo 4 %) | 2.191 |
-| 35 °C | Sevilla | 3.460 (TOL 3 °C, apoyo 2 %) | 3.030 (TOL 3 °C, apoyo 2 %) | 3.449 (TOL 3 °C, apoyo 2 %) | 3.576 |
-| 35 °C | Madrid | 3.068 (TOL -2 °C, apoyo 2 %) | 2.856 (TOL -3 °C, apoyo 1 %) | 3.212 (TOL -3 °C, apoyo 1 %) | 3.132 |
-| 35 °C | Burgos | 2.889 (TOL -2 °C, apoyo 5 %) | 2.893 (TOL -4 °C, apoyo 0 %) | 3.232 (TOL -4 °C, apoyo 0 %) | 2.924 |
-| 45 °C | medio | 1.865 (TOL 1 °C, apoyo 32 %) | 2.556 (TOL -10 °C, apoyo 5 %) | 2.734 (TOL -8 °C, apoyo 6 %) | 1.875 |
-| 45 °C | calido | 2.902 (TOL 5 °C, apoyo 6 %) | 2.828 (TOL 2 °C, apoyo 0 %) | 3.241 (TOL 2 °C, apoyo 0 %) | 2.976 |
-| 45 °C | frio | 1.541 (TOL -1 °C, apoyo 48 %) | 2.308 (TOL -21 °C, apoyo 11 %) | 2.328 (TOL -12 °C, apoyo 14 %) | 1.541 |
-| 45 °C | Sevilla | 2.958 (TOL 5 °C, apoyo 7 %) | 2.908 (TOL 3 °C, apoyo 2 %) | 3.309 (TOL 3 °C, apoyo 2 %) | 3.032 |
-| 45 °C | Madrid | 2.359 (TOL 2 °C, apoyo 16 %) | 2.739 (TOL -3 °C, apoyo 2 %) | 3.046 (TOL -3 °C, apoyo 2 %) | 2.386 |
-| 45 °C | Burgos | 1.982 (TOL 2 °C, apoyo 28 %) | 2.649 (TOL -4 °C, apoyo 4 %) | 2.906 (TOL -4 °C, apoyo 4 %) | 1.996 |
-| 55 °C | medio | 1.553 (TOL 3 °C, apoyo 48 %) | 2.273 (TOL -10 °C, apoyo 11 %) | 2.332 (TOL -4 °C, apoyo 14 %) | 1.557 |
-| 55 °C | calido | 2.083 (TOL 8 °C, apoyo 27 %) | 2.594 (TOL 2 °C, apoyo 6 %) | 2.907 (TOL 3 °C, apoyo 6 %) | 2.104 |
-| 55 °C | frio | 1.332 (TOL 1 °C, apoyo 63 %) | 2.053 (TOL -18 °C, apoyo 18 %) | 2.038 (TOL -8 °C, apoyo 22 %) | 1.334 |
-| 55 °C | Sevilla | 2.733 (TOL 6 °C, apoyo 11 %) | 2.833 (TOL 3 °C, apoyo 3 %) | 3.126 (TOL 4 °C, apoyo 4 %) | 2.787 |
-| 55 °C | Madrid | 2.080 (TOL 3 °C, apoyo 24 %) | 2.587 (TOL -3 °C, apoyo 4 %) | 2.758 (TOL -1 °C, apoyo 6 %) | 2.095 |
-| 55 °C | Burgos | 1.722 (TOL 3 °C, apoyo 39 %) | 2.441 (TOL -4 °C, apoyo 6 %) | 2.464 (TOL -1 °C, apoyo 12 %) | 1.730 |
+| 35 °C | medio | 2.704 (TOL -4 °C, apoyo 7 %) | 2.723 (TOL -10 °C, apoyo 0 %) | 3.118 (TOL -10 °C, apoyo 0 %) | 2.725 |
+| 35 °C | calido | 3.426 (TOL 2 °C, apoyo 0 %) | 2.806 (TOL 2 °C, apoyo 0 %) | 3.350 (TOL 2 °C, apoyo 0 %) | 3.560 |
+| 35 °C | frio | 2.199 (TOL -6 °C, apoyo 19 %) | 2.581 (TOL -22 °C, apoyo 4 %) | 2.843 (TOL -19 °C, apoyo 4 %) | 2.201 |
+| 35 °C | Sevilla | 3.500 (TOL 3 °C, apoyo 2 %) | 2.923 (TOL 3 °C, apoyo 2 %) | 3.427 (TOL 3 °C, apoyo 2 %) | 3.606 |
+| 35 °C | Madrid | 3.100 (TOL -2 °C, apoyo 2 %) | 2.742 (TOL -3 °C, apoyo 1 %) | 3.200 (TOL -3 °C, apoyo 1 %) | 3.156 |
+| 35 °C | Burgos | 2.916 (TOL -2 °C, apoyo 5 %) | 2.785 (TOL -4 °C, apoyo 0 %) | 3.224 (TOL -4 °C, apoyo 0 %) | 2.944 |
+| 45 °C | medio | 1.873 (TOL 1 °C, apoyo 32 %) | 2.491 (TOL -10 °C, apoyo 5 %) | 2.735 (TOL -8 °C, apoyo 5 %) | 1.881 |
+| 45 °C | calido | 2.930 (TOL 5 °C, apoyo 6 %) | 2.603 (TOL 2 °C, apoyo 0 %) | 3.279 (TOL 2 °C, apoyo 0 %) | 2.997 |
+| 45 °C | frio | 1.682 (TOL -2 °C, apoyo 39 %) | 2.395 (TOL -22 °C, apoyo 7 %) | 2.397 (TOL -13 °C, apoyo 11 %) | 1.682 |
+| 45 °C | Sevilla | 2.987 (TOL 5 °C, apoyo 7 %) | 2.727 (TOL 3 °C, apoyo 2 %) | 3.291 (TOL 3 °C, apoyo 2 %) | 3.054 |
+| 45 °C | Madrid | 2.541 (TOL 1 °C, apoyo 11 %) | 2.635 (TOL -3 °C, apoyo 2 %) | 3.020 (TOL -3 °C, apoyo 1 %) | 2.576 |
+| 45 °C | Burgos | 2.189 (TOL 1 °C, apoyo 20 %) | 2.595 (TOL -4 °C, apoyo 2 %) | 2.937 (TOL -4 °C, apoyo 2 %) | 2.208 |
+| 55 °C | medio | 1.559 (TOL 3 °C, apoyo 48 %) | 2.234 (TOL -10 °C, apoyo 11 %) | 2.342 (TOL -4 °C, apoyo 14 %) | 1.561 |
+| 55 °C | calido | 2.098 (TOL 8 °C, apoyo 27 %) | 1.832 (TOL 2 °C, apoyo 11 %) | 2.912 (TOL 3 °C, apoyo 6 %) | 2.116 |
+| 55 °C | frio | 1.335 (TOL 1 °C, apoyo 63 %) | 2.025 (TOL -18 °C, apoyo 18 %) | 2.049 (TOL -8 °C, apoyo 22 %) | 1.336 |
+| 55 °C | Sevilla | 2.765 (TOL 6 °C, apoyo 11 %) | 2.643 (TOL 3 °C, apoyo 3 %) | 3.129 (TOL 4 °C, apoyo 4 %) | 2.812 |
+| 55 °C | Madrid | 2.095 (TOL 3 °C, apoyo 24 %) | 2.527 (TOL -3 °C, apoyo 4 %) | 2.765 (TOL -1 °C, apoyo 6 %) | 2.107 |
+| 55 °C | Burgos | 1.730 (TOL 3 °C, apoyo 39 %) | 2.391 (TOL -4 °C, apoyo 6 %) | 2.472 (TOL -1 °C, apoyo 11 %) | 1.736 |
 
 ### SEER
 
 | Clima | R-717 | R-290 | R-32 | R-717, velocidad variable |
 |---|---|---|---|---|
-| medio | 2.967 | 2.575 | 2.891 | 3.179 |
-| Sevilla | 2.937 | 2.545 | 2.861 | 3.128 |
-| Madrid | 2.959 | 2.565 | 2.883 | 3.157 |
-| Burgos | 2.865 | 2.491 | 2.790 | 3.128 |
+| medio | 3.037 | 2.619 | 2.946 | 3.254 |
+| Sevilla | 3.006 | 2.587 | 2.915 | 3.200 |
+| Madrid | 3.029 | 2.608 | 2.938 | 3.230 |
+| Burgos | 2.935 | 2.535 | 2.844 | 3.204 |
 
 
 ## h5
@@ -82,23 +84,23 @@ Criterio de H5 (tabla 1.2): SCOP y SEER del R-717 iguales o mayores que los de R
 
 | Comparación | Indicador | Diferencia del R-717 | Cumple +5 % |
 |---|---|---|---|
-| R-717 frente a R-290 | SCOP 35 °C, clima medio | -10.1 % | no |
-| R-717 frente a R-290 | SCOP 45 °C, clima medio | -27.0 % | no |
-| R-717 frente a R-290 | SCOP 55 °C, clima medio | -31.6 % | no |
-| R-717 frente a R-290 | SEER, clima medio | +15.2 % | sí |
-| R-717 frente a R-32 | SCOP 35 °C, clima medio | -18.7 % | no |
-| R-717 frente a R-32 | SCOP 45 °C, clima medio | -31.8 % | no |
+| R-717 frente a R-290 | SCOP 35 °C, clima medio | -0.7 % | no |
+| R-717 frente a R-290 | SCOP 45 °C, clima medio | -24.8 % | no |
+| R-717 frente a R-290 | SCOP 55 °C, clima medio | -30.2 % | no |
+| R-717 frente a R-290 | SEER, clima medio | +16.0 % | sí |
+| R-717 frente a R-32 | SCOP 35 °C, clima medio | -13.3 % | no |
+| R-717 frente a R-32 | SCOP 45 °C, clima medio | -31.5 % | no |
 | R-717 frente a R-32 | SCOP 55 °C, clima medio | -33.4 % | no |
-| R-717 frente a R-32 | SEER, clima medio | +2.6 % | no |
+| R-717 frente a R-32 | SEER, clima medio | +3.1 % | no |
 
 ### Banda de incertidumbre sobre la diferencia (puntos de diseño)
 
 | Comparación | Modo | Diferencia | Banda RSS | Banda lineal | Grupos |
 |---|---|---|---|---|---|
-| R-717 frente a R-290 | M-2 | +17.03 % | ± 10.88 % | ± 18.84 % | bateria/tube_boiling 0.00 %, bateria/tube_condensation 8.03 %, placas/plate_boiling 0.35 %, placas/plate_condensation 0.00 %, C1_aire 0.14 %, Phi_placas 0.27 %, phi_md 3.22 %, eta_electromecanico 6.57 %, compresor 0.26 % |
-| R-717 frente a R-290 | M-4 | +11.77 % | ± 9.14 % | ± 17.52 % | bateria/tube_boiling 1.80 %, bateria/tube_condensation 0.00 %, placas/plate_boiling 0.00 %, placas/plate_condensation 5.75 %, C1_aire 0.09 %, Phi_placas 2.69 %, phi_md 0.20 %, eta_electromecanico 6.28 %, compresor 0.72 % |
-| R-717 frente a R-32 | M-2 | +3.22 % | ± 7.46 % | ± 12.48 % | bateria/tube_boiling 0.00 %, bateria/tube_condensation 4.34 %, placas/plate_boiling 0.50 %, placas/plate_condensation 0.00 %, C1_aire 0.07 %, Phi_placas 0.03 %, phi_md 1.70 %, eta_electromecanico 5.80 %, compresor 0.04 % |
-| R-717 frente a R-32 | M-4 | +0.05 % | ± 5.86 % | ± 8.74 % | bateria/tube_boiling 1.39 %, bateria/tube_condensation 0.00 %, placas/plate_boiling 0.00 %, placas/plate_condensation 0.67 %, C1_aire 0.03 %, Phi_placas 0.46 %, phi_md 0.16 %, eta_electromecanico 5.62 %, compresor 0.42 % |
+| R-717 frente a R-290 | M-2 | +17.78 % | ± 11.07 % | ± 19.07 % | bateria/tube_boiling 0.00 %, bateria/tube_condensation 8.24 %, placas/plate_boiling 0.38 %, placas/plate_condensation 0.00 %, C1_aire 0.14 %, Phi_placas 0.15 %, phi_md 3.20 %, eta_electromecanico 6.63 %, compresor 0.33 % |
+| R-717 frente a R-290 | M-4 | +16.88 % | ± 13.44 % | ± 23.06 % | bateria/tube_boiling 2.14 %, bateria/tube_condensation 0.00 %, placas/plate_boiling 0.00 %, placas/plate_condensation 11.30 %, C1_aire 0.11 %, Phi_placas 2.18 %, eta_electromecanico 6.55 %, compresor 0.78 % |
+| R-717 frente a R-32 | M-2 | +3.56 % | ± 7.55 % | ± 12.60 % | bateria/tube_boiling 0.00 %, bateria/tube_condensation 4.46 %, placas/plate_boiling 0.43 %, placas/plate_condensation 0.00 %, C1_aire 0.07 %, Phi_placas 0.03 %, phi_md 1.74 %, eta_electromecanico 5.83 %, compresor 0.04 % |
+| R-717 frente a R-32 | M-4 | +1.46 % | ± 6.54 % | ± 11.07 % | bateria/tube_boiling 1.43 %, bateria/tube_condensation 0.00 %, placas/plate_boiling 0.00 %, placas/plate_condensation 2.79 %, C1_aire 0.04 %, Phi_placas 0.37 %, phi_md 0.07 %, eta_electromecanico 5.69 %, compresor 0.67 % |
 
 
 ## tewi
@@ -107,26 +109,26 @@ TEWI con el caso base del IIR (fugas 2.5 %/año, 15 % al fin de vida, 15 años; 
 
 | Clima | β [kg/kWh] | R-717 | R-290 | R-32 |
 |---|---|---|---|---|
-| medio | 0.103 | 31.66 t (0.0 % directo) | 25.25 t (0.0 % directo) | 23.80 t (1.9 % directo) |
-| medio | 0.150 | 46.10 t (0.0 % directo) | 36.77 t (0.0 % directo) | 34.45 t (1.3 % directo) |
-| medio | 0.360 | 110.64 t (0.0 % directo) | 88.26 t (0.0 % directo) | 82.06 t (0.5 % directo) |
-| Sevilla | 0.103 | 18.94 t (0.0 % directo) | 20.54 t (0.0 % directo) | 18.62 t (2.4 % directo) |
-| Sevilla | 0.150 | 27.59 t (0.0 % directo) | 29.92 t (0.0 % directo) | 26.92 t (1.7 % directo) |
-| Sevilla | 0.360 | 66.21 t (0.0 % directo) | 71.81 t (0.0 % directo) | 63.97 t (0.7 % directo) |
-| Madrid | 0.103 | 25.66 t (0.0 % directo) | 24.00 t (0.0 % directo) | 21.96 t (2.1 % directo) |
-| Madrid | 0.150 | 37.37 t (0.0 % directo) | 34.95 t (0.0 % directo) | 31.77 t (1.4 % directo) |
-| Madrid | 0.360 | 89.68 t (0.0 % directo) | 83.87 t (0.0 % directo) | 75.62 t (0.6 % directo) |
-| Burgos | 0.103 | 33.61 t (0.0 % directo) | 26.39 t (0.0 % directo) | 24.45 t (1.8 % directo) |
-| Burgos | 0.150 | 48.95 t (0.0 % directo) | 38.44 t (0.0 % directo) | 35.40 t (1.3 % directo) |
-| Burgos | 0.360 | 117.49 t (0.0 % directo) | 92.25 t (0.0 % directo) | 84.32 t (0.5 % directo) |
+| medio | 0.103 | 31.64 t (0.0 % directo) | 25.90 t (0.0 % directo) | 23.93 t (1.9 % directo) |
+| medio | 0.150 | 46.08 t (0.0 % directo) | 37.72 t (0.0 % directo) | 34.63 t (1.3 % directo) |
+| medio | 0.360 | 110.59 t (0.0 % directo) | 90.53 t (0.0 % directo) | 82.47 t (0.6 % directo) |
+| Sevilla | 0.103 | 18.95 t (0.0 % directo) | 21.39 t (0.0 % directo) | 18.85 t (2.5 % directo) |
+| Sevilla | 0.150 | 27.59 t (0.0 % directo) | 31.16 t (0.0 % directo) | 27.24 t (1.7 % directo) |
+| Sevilla | 0.360 | 66.22 t (0.0 % directo) | 74.78 t (0.0 % directo) | 64.73 t (0.7 % directo) |
+| Madrid | 0.103 | 22.49 t (0.0 % directo) | 22.99 t (0.0 % directo) | 20.64 t (2.3 % directo) |
+| Madrid | 0.150 | 32.75 t (0.0 % directo) | 33.48 t (0.0 % directo) | 29.85 t (1.6 % directo) |
+| Madrid | 0.360 | 78.59 t (0.0 % directo) | 80.35 t (0.0 % directo) | 70.99 t (0.7 % directo) |
+| Burgos | 0.103 | 27.89 t (0.0 % directo) | 24.52 t (0.0 % directo) | 22.16 t (2.1 % directo) |
+| Burgos | 0.150 | 40.62 t (0.0 % directo) | 35.71 t (0.0 % directo) | 32.06 t (1.4 % directo) |
+| Burgos | 0.360 | 97.48 t (0.0 % directo) | 85.71 t (0.0 % directo) | 76.30 t (0.6 % directo) |
 
 ### Caso reglamentario RD 552/2019 (clima medio, β = 0.15)
 
 | Fluido | Carga | TEWI |
 |---|---|---|
-| R-717 | 490 g | 46.10 t |
-| R-290 | 627 g | 36.77 t |
-| R-32 | 1273 g | 39.11 t |
+| R-717 | 508 g | 46.08 t |
+| R-290 | 640 g | 37.72 t |
+| R-32 | 1311 g | 39.37 t |
 
 
 ## lccp
@@ -135,26 +137,26 @@ LCCP (IIR, 2016) con los parámetros del TEWI, la fabricación del refrigerante 
 
 | Clima | β [kg/kWh] | R-717 | R-290 | R-32 |
 |---|---|---|---|---|
-| medio | 0.103 | 31.84 t | 25.49 t | 23.97 t |
-| medio | 0.150 | 46.29 t | 37.01 t | 34.62 t |
-| medio | 0.360 | 110.83 t | 88.50 t | 82.23 t |
-| Sevilla | 0.103 | 19.13 t | 20.78 t | 18.79 t |
-| Sevilla | 0.150 | 27.77 t | 30.16 t | 27.09 t |
-| Sevilla | 0.360 | 66.40 t | 72.04 t | 64.14 t |
-| Madrid | 0.103 | 25.84 t | 24.23 t | 22.13 t |
-| Madrid | 0.150 | 37.55 t | 35.18 t | 31.94 t |
-| Madrid | 0.360 | 89.87 t | 84.11 t | 75.79 t |
-| Burgos | 0.103 | 33.80 t | 26.63 t | 24.62 t |
-| Burgos | 0.150 | 49.14 t | 38.67 t | 35.57 t |
-| Burgos | 0.360 | 117.67 t | 92.48 t | 84.49 t |
+| medio | 0.103 | 31.83 t | 26.14 t | 24.10 t |
+| medio | 0.150 | 46.27 t | 37.96 t | 34.80 t |
+| medio | 0.360 | 110.78 t | 90.77 t | 82.64 t |
+| Sevilla | 0.103 | 19.13 t | 21.63 t | 19.02 t |
+| Sevilla | 0.150 | 27.78 t | 31.39 t | 27.41 t |
+| Sevilla | 0.360 | 66.41 t | 75.01 t | 64.90 t |
+| Madrid | 0.103 | 22.67 t | 23.23 t | 20.81 t |
+| Madrid | 0.150 | 32.93 t | 33.72 t | 30.02 t |
+| Madrid | 0.360 | 78.78 t | 80.58 t | 71.16 t |
+| Burgos | 0.103 | 28.08 t | 24.76 t | 22.33 t |
+| Burgos | 0.150 | 40.80 t | 35.95 t | 32.23 t |
+| Burgos | 0.360 | 97.67 t | 85.95 t | 76.47 t |
 
 ### Desglose en el clima medio con β = 0.15 [kg CO₂e]
 
 | Fluido | Directo | Energía | Materiales | Refrigerante | LCCP |
 |---|---|---|---|---|---|
-| R-717 | 0 | 46101 | 184 | 1.1 | 46286 |
-| R-290 | 0 | 36774 | 237 | 0.0 | 37011 |
-| R-32 | 451 | 34003 | 157 | 12.6 | 34624 |
+| R-717 | 0 | 46081 | 184 | 1.2 | 46266 |
+| R-290 | 0 | 37720 | 237 | 0.0 | 37958 |
+| R-32 | 465 | 34168 | 157 | 13.0 | 34803 |
 
 
 ## no_validos
@@ -163,8 +165,22 @@ Puntos de carga parcial que no convergen tras el reintento por continuación: se
 
 | Fluido | Aplicación | Clima | Aire |
 |---|---|---|---|
-| R-290 | 35 °C | frio | 2 °C |
-| R-290 | 45 °C | medio | -10 °C |
+| R-290 | 35 °C | calido | 7 °C |
+| R-290 | 35 °C | Sevilla | 3 °C |
+| R-290 | 45 °C | medio | 7 °C |
+| R-290 | 45 °C | calido | 12 °C |
+| R-290 | 45 °C | frio | -22 °C, 2 °C |
+| R-290 | 45 °C | Sevilla | 7 °C |
+| R-290 | 45 °C | Madrid | 7 °C |
+| R-290 | 45 °C | Burgos | 7 °C |
+| R-290 | 55 °C | medio | 7 °C |
+| R-290 | 55 °C | calido | 7 °C, 12 °C |
+| R-290 | 55 °C | Sevilla | 7 °C |
+| R-290 | 55 °C | Madrid | 7 °C |
+| R-290 | 55 °C | Burgos | 7 °C |
+| R-32 | 45 °C | calido | 7 °C |
+| R-32 | 45 °C | frio | 12 °C |
+| R-32 | 55 °C | frio | 12 °C |
 
 
 ## sin_envolvente
@@ -173,59 +189,59 @@ Escenario del autor (20/10/2026): un compresor que fuera de la envolvente de su 
 
 | Aplicación | Clima | SCOP R-717 | SCOP R-290 | SCOP R-32 |
 |---|---|---|---|---|
-| 35 °C | medio | 2.960 (base 2.574; TOL -10 °C, apoyo 2 %) | 2.864 (base 2.864; TOL -10 °C, apoyo 1 %) | 3.166 (base 3.166; TOL -10 °C, apoyo 1 %) |
-| 35 °C | calido | 3.384 (base 3.384; TOL 2 °C, apoyo 0 %) | 2.930 (base 2.930; TOL 2 °C, apoyo 0 %) | 3.372 (base 3.372; TOL 2 °C, apoyo 0 %) |
-| 35 °C | frio | 2.558 (base 2.186; TOL -22 °C, apoyo 7 %) | 2.662 (base 2.662; TOL -22 °C, apoyo 4 %) | 2.845 (base 2.837; TOL -22 °C, apoyo 3 %) |
-| 35 °C | Sevilla | 3.460 (base 3.460; TOL 3 °C, apoyo 2 %) | 3.030 (base 3.030; TOL 3 °C, apoyo 2 %) | 3.449 (base 3.449; TOL 3 °C, apoyo 2 %) |
-| 35 °C | Madrid | 3.143 (base 3.068; TOL -3 °C, apoyo 1 %) | 2.856 (base 2.856; TOL -3 °C, apoyo 1 %) | 3.212 (base 3.212; TOL -3 °C, apoyo 1 %) |
-| 35 °C | Burgos | 3.106 (base 2.889; TOL -4 °C, apoyo 1 %) | 2.893 (base 2.893; TOL -4 °C, apoyo 0 %) | 3.232 (base 3.232; TOL -4 °C, apoyo 0 %) |
-| 45 °C | medio | 2.513 (base 1.865; TOL -10 °C, apoyo 9 %) | 2.556 (base 2.556; TOL -10 °C, apoyo 5 %) | 2.757 (base 2.734; TOL -10 °C, apoyo 5 %) |
-| 45 °C | calido | 3.202 (base 2.902; TOL 2 °C, apoyo 1 %) | 2.828 (base 2.828; TOL 2 °C, apoyo 0 %) | 3.241 (base 3.241; TOL 2 °C, apoyo 0 %) |
-| 45 °C | frio | 2.138 (base 1.541; TOL -22 °C, apoyo 17 %) | 2.308 (base 2.308; TOL -22 °C, apoyo 11 %) | 2.391 (base 2.328; TOL -22 °C, apoyo 11 %) |
-| 45 °C | Sevilla | 3.265 (base 2.958; TOL 3 °C, apoyo 3 %) | 2.908 (base 2.908; TOL 3 °C, apoyo 2 %) | 3.309 (base 3.309; TOL 3 °C, apoyo 2 %) |
-| 45 °C | Madrid | 2.879 (base 2.359; TOL -3 °C, apoyo 4 %) | 2.739 (base 2.739; TOL -3 °C, apoyo 2 %) | 3.046 (base 3.046; TOL -3 °C, apoyo 2 %) |
-| 45 °C | Burgos | 2.672 (base 1.982; TOL -4 °C, apoyo 7 %) | 2.649 (base 2.649; TOL -4 °C, apoyo 4 %) | 2.906 (base 2.906; TOL -4 °C, apoyo 4 %) |
-| 55 °C | medio | 2.222 (base 1.553; TOL -10 °C, apoyo 16 %) | 2.273 (base 2.273; TOL -10 °C, apoyo 11 %) | 2.428 (base 2.332; TOL -10 °C, apoyo 11 %) |
-| 55 °C | calido | 2.817 (base 2.083; TOL 2 °C, apoyo 8 %) | 2.594 (base 2.594; TOL 2 °C, apoyo 6 %) | 2.913 (base 2.907; TOL 2 °C, apoyo 6 %) |
-| 55 °C | frio | 1.934 (base 1.332; TOL -22 °C, apoyo 24 %) | 2.060 (base 2.053; TOL -22 °C, apoyo 18 %) | 2.102 (base 2.038; TOL -22 °C, apoyo 18 %) |
-| 55 °C | Sevilla | 3.156 (base 2.733; TOL 3 °C, apoyo 4 %) | 2.833 (base 2.833; TOL 3 °C, apoyo 3 %) | 3.214 (base 3.126; TOL 3 °C, apoyo 3 %) |
-| 55 °C | Madrid | 2.697 (base 2.080; TOL -3 °C, apoyo 6 %) | 2.587 (base 2.587; TOL -3 °C, apoyo 4 %) | 2.864 (base 2.758; TOL -3 °C, apoyo 4 %) |
-| 55 °C | Burgos | 2.455 (base 1.722; TOL -4 °C, apoyo 10 %) | 2.441 (base 2.441; TOL -4 °C, apoyo 6 %) | 2.664 (base 2.464; TOL -4 °C, apoyo 6 %) |
+| 35 °C | medio | 2.980 (base 2.704; TOL -10 °C, apoyo 1 %) | 2.723 (base 2.723; TOL -10 °C, apoyo 0 %) | 3.118 (base 3.118; TOL -10 °C, apoyo 0 %) |
+| 35 °C | calido | 3.426 (base 3.426; TOL 2 °C, apoyo 0 %) | 2.806 (base 2.806; TOL 2 °C, apoyo 0 %) | 3.350 (base 3.350; TOL 2 °C, apoyo 0 %) |
+| 35 °C | frio | 2.577 (base 2.199; TOL -22 °C, apoyo 7 %) | 2.581 (base 2.581; TOL -22 °C, apoyo 4 %) | 2.851 (base 2.843; TOL -22 °C, apoyo 3 %) |
+| 35 °C | Sevilla | 3.500 (base 3.500; TOL 3 °C, apoyo 2 %) | 2.923 (base 2.923; TOL 3 °C, apoyo 2 %) | 3.427 (base 3.427; TOL 3 °C, apoyo 2 %) |
+| 35 °C | Madrid | 3.177 (base 3.100; TOL -3 °C, apoyo 1 %) | 2.742 (base 2.742; TOL -3 °C, apoyo 1 %) | 3.200 (base 3.200; TOL -3 °C, apoyo 1 %) |
+| 35 °C | Burgos | 3.138 (base 2.916; TOL -4 °C, apoyo 1 %) | 2.785 (base 2.785; TOL -4 °C, apoyo 0 %) | 3.224 (base 3.224; TOL -4 °C, apoyo 0 %) |
+| 45 °C | medio | 2.535 (base 1.873; TOL -10 °C, apoyo 9 %) | 2.491 (base 2.491; TOL -10 °C, apoyo 5 %) | 2.759 (base 2.735; TOL -10 °C, apoyo 5 %) |
+| 45 °C | calido | 3.238 (base 2.930; TOL 2 °C, apoyo 1 %) | 2.603 (base 2.603; TOL 2 °C, apoyo 0 %) | 3.279 (base 3.279; TOL 2 °C, apoyo 0 %) |
+| 45 °C | frio | 2.224 (base 1.682; TOL -22 °C, apoyo 14 %) | 2.395 (base 2.395; TOL -22 °C, apoyo 7 %) | 2.447 (base 2.397; TOL -22 °C, apoyo 9 %) |
+| 45 °C | Sevilla | 3.301 (base 2.987; TOL 3 °C, apoyo 3 %) | 2.727 (base 2.727; TOL 3 °C, apoyo 2 %) | 3.291 (base 3.291; TOL 3 °C, apoyo 2 %) |
+| 45 °C | Madrid | 2.932 (base 2.541; TOL -3 °C, apoyo 3 %) | 2.635 (base 2.635; TOL -3 °C, apoyo 2 %) | 3.020 (base 3.020; TOL -3 °C, apoyo 1 %) |
+| 45 °C | Burgos | 2.771 (base 2.189; TOL -4 °C, apoyo 5 %) | 2.595 (base 2.595; TOL -4 °C, apoyo 2 %) | 2.937 (base 2.937; TOL -4 °C, apoyo 2 %) |
+| 55 °C | medio | 2.237 (base 1.559; TOL -10 °C, apoyo 16 %) | 2.234 (base 2.234; TOL -10 °C, apoyo 11 %) | 2.441 (base 2.342; TOL -10 °C, apoyo 10 %) |
+| 55 °C | calido | 2.849 (base 2.098; TOL 2 °C, apoyo 8 %) | 1.832 (base 1.832; TOL 2 °C, apoyo 11 %) | 2.919 (base 2.912; TOL 2 °C, apoyo 5 %) |
+| 55 °C | frio | 1.944 (base 1.335; TOL -22 °C, apoyo 24 %) | 2.031 (base 2.025; TOL -22 °C, apoyo 18 %) | 2.115 (base 2.049; TOL -22 °C, apoyo 18 %) |
+| 55 °C | Sevilla | 3.200 (base 2.765; TOL 3 °C, apoyo 4 %) | 2.643 (base 2.643; TOL 3 °C, apoyo 3 %) | 3.218 (base 3.129; TOL 3 °C, apoyo 3 %) |
+| 55 °C | Madrid | 2.725 (base 2.095; TOL -3 °C, apoyo 6 %) | 2.527 (base 2.527; TOL -3 °C, apoyo 4 %) | 2.872 (base 2.765; TOL -3 °C, apoyo 3 %) |
+| 55 °C | Burgos | 2.476 (base 1.730; TOL -4 °C, apoyo 10 %) | 2.391 (base 2.391; TOL -4 °C, apoyo 6 %) | 2.675 (base 2.472; TOL -4 °C, apoyo 6 %) |
 
 ### H5 en el escenario (diferencia del R-717; base y sin envolvente)
 
 | Comparación | Indicador | Base | Sin envolvente | Cumple +5 % |
 |---|---|---|---|---|
-| R-717 frente a R-290 | SCOP 35 °C, medio | -10.1 % | +3.4 % | no |
-| R-717 frente a R-290 | SCOP 35 °C, Sevilla | +14.2 % | +14.2 % | sí |
-| R-717 frente a R-290 | SCOP 35 °C, Madrid | +7.4 % | +10.0 % | sí |
-| R-717 frente a R-290 | SCOP 35 °C, Burgos | -0.1 % | +7.4 % | sí |
-| R-717 frente a R-290 | SCOP 45 °C, medio | -27.0 % | -1.7 % | no |
-| R-717 frente a R-290 | SCOP 45 °C, Sevilla | +1.8 % | +12.3 % | sí |
-| R-717 frente a R-290 | SCOP 45 °C, Madrid | -13.8 % | +5.1 % | sí |
-| R-717 frente a R-290 | SCOP 45 °C, Burgos | -25.2 % | +0.8 % | no |
-| R-717 frente a R-290 | SCOP 55 °C, medio | -31.6 % | -2.2 % | no |
-| R-717 frente a R-290 | SCOP 55 °C, Sevilla | -3.5 % | +11.4 % | sí |
-| R-717 frente a R-290 | SCOP 55 °C, Madrid | -19.6 % | +4.2 % | no |
-| R-717 frente a R-290 | SCOP 55 °C, Burgos | -29.5 % | +0.6 % | no |
-| R-717 frente a R-32 | SCOP 35 °C, medio | -18.7 % | -6.5 % | no |
-| R-717 frente a R-32 | SCOP 35 °C, Sevilla | +0.3 % | +0.3 % | no |
-| R-717 frente a R-32 | SCOP 35 °C, Madrid | -4.5 % | -2.2 % | no |
-| R-717 frente a R-32 | SCOP 35 °C, Burgos | -10.6 % | -3.9 % | no |
-| R-717 frente a R-32 | SCOP 45 °C, medio | -31.8 % | -8.8 % | no |
-| R-717 frente a R-32 | SCOP 45 °C, Sevilla | -10.6 % | -1.3 % | no |
-| R-717 frente a R-32 | SCOP 45 °C, Madrid | -22.5 % | -5.5 % | no |
-| R-717 frente a R-32 | SCOP 45 °C, Burgos | -31.8 % | -8.1 % | no |
-| R-717 frente a R-32 | SCOP 55 °C, medio | -33.4 % | -8.5 % | no |
-| R-717 frente a R-32 | SCOP 55 °C, Sevilla | -12.6 % | -1.8 % | no |
-| R-717 frente a R-32 | SCOP 55 °C, Madrid | -24.6 % | -5.8 % | no |
-| R-717 frente a R-32 | SCOP 55 °C, Burgos | -30.1 % | -7.8 % | no |
+| R-717 frente a R-290 | SCOP 35 °C, medio | -0.7 % | +9.5 % | sí |
+| R-717 frente a R-290 | SCOP 35 °C, Sevilla | +19.7 % | +19.7 % | sí |
+| R-717 frente a R-290 | SCOP 35 °C, Madrid | +13.1 % | +15.9 % | sí |
+| R-717 frente a R-290 | SCOP 35 °C, Burgos | +4.7 % | +12.7 % | sí |
+| R-717 frente a R-290 | SCOP 45 °C, medio | -24.8 % | +1.8 % | no |
+| R-717 frente a R-290 | SCOP 45 °C, Sevilla | +9.5 % | +21.0 % | sí |
+| R-717 frente a R-290 | SCOP 45 °C, Madrid | -3.6 % | +11.3 % | sí |
+| R-717 frente a R-290 | SCOP 45 °C, Burgos | -15.6 % | +6.8 % | sí |
+| R-717 frente a R-290 | SCOP 55 °C, medio | -30.2 % | +0.2 % | no |
+| R-717 frente a R-290 | SCOP 55 °C, Sevilla | +4.6 % | +21.1 % | sí |
+| R-717 frente a R-290 | SCOP 55 °C, Madrid | -17.1 % | +7.8 % | sí |
+| R-717 frente a R-290 | SCOP 55 °C, Burgos | -27.6 % | +3.6 % | no |
+| R-717 frente a R-32 | SCOP 35 °C, medio | -13.3 % | -4.4 % | no |
+| R-717 frente a R-32 | SCOP 35 °C, Sevilla | +2.1 % | +2.1 % | no |
+| R-717 frente a R-32 | SCOP 35 °C, Madrid | -3.1 % | -0.7 % | no |
+| R-717 frente a R-32 | SCOP 35 °C, Burgos | -9.5 % | -2.6 % | no |
+| R-717 frente a R-32 | SCOP 45 °C, medio | -31.5 % | -8.1 % | no |
+| R-717 frente a R-32 | SCOP 45 °C, Sevilla | -9.2 % | +0.3 % | no |
+| R-717 frente a R-32 | SCOP 45 °C, Madrid | -15.8 % | -2.9 % | no |
+| R-717 frente a R-32 | SCOP 45 °C, Burgos | -25.4 % | -5.6 % | no |
+| R-717 frente a R-32 | SCOP 55 °C, medio | -33.4 % | -8.4 % | no |
+| R-717 frente a R-32 | SCOP 55 °C, Sevilla | -11.6 % | -0.6 % | no |
+| R-717 frente a R-32 | SCOP 55 °C, Madrid | -24.2 % | -5.1 % | no |
+| R-717 frente a R-32 | SCOP 55 °C, Burgos | -30.0 % | -7.4 % | no |
 
 ### Puntos fuera de la envolvente del caso base
 
 | Fluido | Puntos de carga parcial | Fuera de la envolvente | Descarga máxima |
 |---|---|---|---|
-| R-717 | 72 | 26 | 379 °C |
+| R-717 | 72 | 26 | 378 °C |
 | R-290 | 72 | 2 | 99 °C |
 | R-32 | 72 | 10 | 221 °C |
 
@@ -233,14 +249,14 @@ Escenario del autor (20/10/2026): un compresor que fuera de la envolvente de su 
 
 | Clima | β [kg/kWh] | R-717 | R-290 | R-32 |
 |---|---|---|---|---|
-| medio | 0.15 | 36.14 t | 36.77 t | 34.23 t |
-| medio | 0.36 | 86.75 t | 88.26 t | 81.53 t |
-| Sevilla | 0.15 | 26.31 t | 29.92 t | 26.92 t |
-| Sevilla | 0.36 | 63.13 t | 71.81 t | 63.97 t |
-| Madrid | 0.15 | 32.35 t | 34.95 t | 31.77 t |
-| Madrid | 0.36 | 77.64 t | 83.87 t | 75.62 t |
-| Burgos | 0.15 | 37.49 t | 38.44 t | 35.40 t |
-| Burgos | 0.36 | 89.98 t | 92.25 t | 84.32 t |
+| medio | 0.15 | 36.02 t | 37.72 t | 34.41 t |
+| medio | 0.36 | 86.44 t | 90.53 t | 81.93 t |
+| Sevilla | 0.15 | 26.30 t | 31.16 t | 27.24 t |
+| Sevilla | 0.36 | 63.12 t | 74.78 t | 64.73 t |
+| Madrid | 0.15 | 29.67 t | 33.48 t | 29.85 t |
+| Madrid | 0.36 | 71.21 t | 80.35 t | 70.99 t |
+| Burgos | 0.15 | 33.05 t | 35.71 t | 32.06 t |
+| Burgos | 0.36 | 79.32 t | 85.71 t | 76.30 t |
 
 
 ## figuras
