@@ -1,0 +1,268 @@
+{
+ "12_30": {
+  "T_aire": 12,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": true,
+  "T_evap": 4.422350159392295,
+  "T_cond": 39.72559278050403,
+  "T_dis": 104.4030377013371,
+  "zona": "sin_limites",
+  "incumple": [],
+  "Q": null,
+  "COP": null
+ },
+ "12_40": {
+  "T_aire": 12,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": true,
+  "T_evap": 4.826189385061923,
+  "T_cond": 49.07836864939975,
+  "T_dis": 130.34113018526614,
+  "zona": "sin_limites",
+  "incumple": [],
+  "Q": null,
+  "COP": null
+ },
+ "7_30": {
+  "T_aire": 7,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": true,
+  "T_evap": -0.07906131458304344,
+  "T_cond": 38.02778881954754,
+  "T_dis": 113.40395035142461,
+  "zona": "sin_limites",
+  "incumple": [],
+  "Q": null,
+  "COP": null
+ },
+ "7_40": {
+  "T_aire": 7,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": 0.3634327198925007,
+  "T_cond": 47.42919779772092,
+  "T_dis": 141.51832158713557,
+  "zona": "sin_limites",
+  "incumple": [
+   "temperatura_descarga"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "4_30": {
+  "T_aire": 4,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": true,
+  "T_evap": -2.689906003809824,
+  "T_cond": 37.13640582027335,
+  "T_dis": 119.90115581372783,
+  "zona": "sin_limites",
+  "incumple": [],
+  "Q": null,
+  "COP": null
+ },
+ "4_40": {
+  "T_aire": 4,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -2.308456029127683,
+  "T_cond": 46.541816618648284,
+  "T_dis": 149.80343979469717,
+  "zona": "refrigeracion_suplementaria",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "2_30": {
+  "T_aire": 2,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": true,
+  "T_evap": -4.398146041431801,
+  "T_cond": 36.58268685031504,
+  "T_dis": 124.70826735218589,
+  "zona": "sin_limites",
+  "incumple": [],
+  "Q": null,
+  "COP": null
+ },
+ "2_40": {
+  "T_aire": 2,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -4.0273695685229995,
+  "T_cond": 46.008101142953194,
+  "T_dis": 155.83842068628667,
+  "zona": "refrigeracion_suplementaria",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "0_30": {
+  "T_aire": 0,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": true,
+  "T_evap": -6.106395323909453,
+  "T_cond": 36.06144491224893,
+  "T_dis": 130.02775469585617,
+  "zona": "sin_limites",
+  "incumple": [],
+  "Q": null,
+  "COP": null
+ },
+ "0_40": {
+  "T_aire": 0,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -5.7540084716221145,
+  "T_cond": 45.49950284554353,
+  "T_dis": 162.49675908980862,
+  "zona": "fuera",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "-2_30": {
+  "T_aire": -2,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": true,
+  "T_evap": -7.896274113799279,
+  "T_cond": 35.54347702921143,
+  "T_dis": 136.17029769233773,
+  "zona": "sin_limites",
+  "incumple": [],
+  "Q": null,
+  "COP": null
+ },
+ "-2_40": {
+  "T_aire": -2,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -7.562934486668155,
+  "T_cond": 44.996782882958485,
+  "T_dis": 170.16014244369978,
+  "zona": "fuera",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "-5_30": {
+  "T_aire": -5,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -10.586786478432543,
+  "T_cond": 34.81807545765628,
+  "T_dis": 146.59271666899497,
+  "zona": "refrigeracion_suplementaria",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "-5_40": {
+  "T_aire": -5,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -10.302442905244618,
+  "T_cond": 44.292555932429764,
+  "T_dis": 183.20871517631377,
+  "zona": "fuera",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "-7_30": {
+  "T_aire": -7,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -12.395649596982253,
+  "T_cond": 34.36693488185739,
+  "T_dis": 154.4752209340864,
+  "zona": "refrigeracion_suplementaria",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "-7_40": {
+  "T_aire": -7,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -12.163896232491425,
+  "T_cond": 43.855933661778806,
+  "T_dis": 193.15765686261534,
+  "zona": "fuera",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "-10_30": {
+  "T_aire": -10,
+  "T_agua_in": 30,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -15.101929531083101,
+  "T_cond": 33.743208046039285,
+  "T_dis": 167.69410441749255,
+  "zona": "fuera",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ },
+ "-10_40": {
+  "T_aire": -10,
+  "T_agua_in": 40,
+  "valido": true,
+  "admisible": false,
+  "T_evap": -15.023858708813123,
+  "T_cond": 43.25984937660809,
+  "T_dis": 210.34761007071484,
+  "zona": "fuera",
+  "incumple": [
+   "temperatura_descarga",
+   "diagrama_aplicacion"
+  ],
+  "Q": null,
+  "COP": null
+ }
+}

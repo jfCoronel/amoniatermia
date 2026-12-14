@@ -1,0 +1,53 @@
+magnitud,valor,unidad,nota
+T1,-1.5,C,aspiracion del compresor
+T2,127.5,C,descarga del compresor
+T3,126.6,C,entrada al desrecalentador
+T4,40.3,C,entre desrecalentador y condensador (corregida con entalpia y presion en 4)
+T5,33.5,C,salida del condensador
+T6,-5.2,C,
+T7,-0.3,C,salmuera
+T8,2.6,C,salmuera
+T9,32.4,C,agua a la entrada del condensador
+T10,39.8,C,agua a la salida del condensador
+T11,59.9,C,agua a la salida del desrecalentador
+T12,-3.8,C,
+DT_SC,6.5,K,subenfriamiento
+DT_SH_int,1.4,K,recalentamiento interno
+DT_SH_ext,2.3,K,recalentamiento externo
+P_cond,15.5,bar,
+P_evap,3.5,bar,
+P_cond/P_evap,4.45,-,
+T_cond,40.0,C,
+T_evap,-5.2,C,
+V8,1.636,m3/h,salmuera (etanol 25 % en masa)
+V10,0.626,m3/h,agua medida tras el condensador (sin la que va al desrecalentador)
+V11,0.054,m3/h,agua por el desrecalentador
+Q_desup,1.242,kW,
+Q_cond,5.788,kW,
+Q1,7.03,kW,calor total
+Q2,5.437,kW,calor en el evaporador
+E_elm,1.827,kW,potencia electrica antes del variador
+E_pump,0.359,kW,bomba de salmuera
+E_k,1.38,kW,trabajo sobre el refrigerante
+m_r,0.005,kg/s,del balance en los intercambiadores
+V_s,0.0026,m3/s,caudal barrido a 1500 rpm
+eta_k,82.2,%,rendimiento isentropico
+eta_s,69.3,%,rendimiento volumetrico
+eta_tot,75.6,%,E_k / E_elm (compresor + motor + variador)
+COP1,3.2,-,Q1 / (E_elm + E_pump)
+COP1k,5.1,-,Q1 / E_k
+LMTD_desup,13.7,K,
+LMTD_cond,1.95,K,
+LMTD_evap,6.43,K,
+UA_desup,90.43,W/K,
+UA_cond,2972,W/K,
+UA_evap,845.7,W/K,
+U_desup,452.2,W/(m2 K),
+U_cond,3237,W/(m2 K),
+U_evap,1057,W/(m2 K),
+ATD_cond,0.17,K,
+ATD_evap,5.1,K,
+eps_desup,0.994,-,
+eps_cond,0.936,-,
+eps_evap,0.375,-,
+DP_source,1.24,bar,

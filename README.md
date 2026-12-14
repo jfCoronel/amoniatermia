@@ -16,6 +16,7 @@ simulación y retos*, de Ignacio García Sánchez, dirigida por Juan Francisco C
 | `notebooks/` | Cuadernos (formato jupytext) que calculan las cifras de cada capítulo de la tesis y las escriben en `docs/cifras_*.md` y `docs/figuras/`. |
 | `tests/` | Pruebas automáticas: verificación de balances, valores de referencia del modelo y casos de solución conocida. |
 | `docs/` | Hojas de cifras generadas, figuras, decisiones de modelado fechadas (`DECISIONES_*.md`) y documentos de trabajo. |
+| `articulo/` | Scripts y datos que reproducen las tablas y figuras del artículo de revista sobre el modelo y su validación que no salen de los cuadernos de la tesis (léase `articulo/README.md`). |
 | `herramientas/compresor/` | Ajuste de los polinomios de UNE-EN 12900 del compresor y ensayo del modelo semiempírico descartado. |
 
 Las unidades son SI estrictas en todo el interior del modelo; la conversión a bar, °C y kW se
